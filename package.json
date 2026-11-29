@@ -7,10 +7,10 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev:server": "nodemon server.js",
-    "dev:css": "npx @tailwindcss/cli -i ./src/public/auth.css -o ./src/public/output.css --watch",
-    "start": "node server.js"
+    "build:css": "tailwindcss -i ./src/styles/main.css -o ./src/public/css/app.css --minify",
+    "watch:css": "tailwindcss -i ./src/styles/main.css -o ./src/public/css/app.css --watch",
+    "dev": "concurrently \"npm:watch:css\" \"nodemon server.js\"",
+    "start": "npm run build:css && node server.js"
   },
   "dependencies": {
     "@tailwindcss/cli": "^4.3.5",
@@ -26,5 +26,8 @@
     "morgan": "^1.12.1",
     "nodemon": "^3.1.14",
     "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
   }
 }
