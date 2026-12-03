@@ -3,8 +3,9 @@ const app = express();
 const path = require("path");
 const flash = require("connect-flash");
 const session = require("../src/config/session");
-const setLocals = require("../src/middlewares/setLocals");
-const routes = require("./routes");
+const languageMiddleware = require("./middlewares/language.middleware");
+const setLocalsMiddleware = require("./middlewares/setLocals.middleware");
+const errorMiddleware = require("./middlewares/globalErrors.middleware");
 
 // Views
 app.set("view engine", "ejs");
@@ -20,14 +21,14 @@ app.use(express.urlencoded({ extended: true }));
 app.use(session);
 
 // Flash
-app.use(flash);
+app.use(flash());
 
 // Shared Vars (SetLocals)
-app.use(setLocals);
+app.use(setLocalsMiddleware);
 
 // Routes
-app.use(routes);
 
 // Error Handler
+app.use(errorMiddleware);
 
 module.exports = app;
