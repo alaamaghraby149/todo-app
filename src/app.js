@@ -23,6 +23,9 @@ app.use(session);
 // Flash
 app.use(flash());
 
+// Language
+app.use(languageMiddleware)
+
 // Shared Vars (SetLocals)
 app.use(setLocalsMiddleware);
 
