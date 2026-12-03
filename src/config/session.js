@@ -4,7 +4,7 @@ module.exports = session({
     resave: false,
     saveUninitialized: false,
     cookie: {
-        expires: 1000 * 60 * 60 * 48,
+        maxAge: 1000 * 60 * 60 * 48,
         sameSite: 'lax'
     }
 })
