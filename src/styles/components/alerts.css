@@ -1,4 +1,4 @@
-@layer components {
+/* @layer components {
   .alert {
     @apply flex items-center justify-between gap-3 rounded-lg border px-4 py-3;
   }
@@ -14,4 +14,16 @@
   .alert-warning {
     @apply border-warning/30 bg-warning/10 text-warning;
   }
+} */
+
+@layer components {
+    .error-message {
+        @apply bg-red-50 border border-red-200
+        rounded-xl p-4 text-red-700
+        text-sm font-medium shadow-sm;
+    }
+
+    .error-message i {
+        @apply text-red-500 text-lg;
+    }
 }
