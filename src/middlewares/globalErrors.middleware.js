@@ -35,12 +35,20 @@ const handleReferenceError = (err) => {
   return new AppError(`An unexpected reference error occurred.`, 500);
 };
 
-const globalError = (err, req, res, next) => {
+const handleInternalServerError = (err) => {
+  return new AppError("Something went wrong on the server.", 500);
+};
+
+const globalError = (err, req, res, next) => {  
   if (err.name === "CastError") err = handleCastError(err);
 
   if (err.name === "ValidationError") err = handleValidationError(err);
 
   if (err.code === 11000) err = handleDuplicateKeyError(err);
+
+  if (err.name === "JsonWebTokenError") err = handleJsonWebTokenError(err);
+
+  if (err.name === "TokenExpiredError") err = handleTokenExpiredError(err);
 
   if (err.name === "SyntaxError") err = handleSyntaxError(err);
 
@@ -48,8 +56,11 @@ const globalError = (err, req, res, next) => {
 
   if (err.name === "ReferenceError") err = handleReferenceError(err);
 
-  err.statusCode = err.statusCode || 500; // number
-  err.status = err.status || "error"; //status word
+  // Handle unexpected server errors
+  if (!err.statusCode) err = handleInternalServerError(err);
+
+  err.statusCode = err.statusCode || 500;
+  err.status = err.status || "error";
 
   if (process.env.NODE_ENV === "development") {
     sendErrorForDev(err, res);
@@ -68,9 +79,16 @@ const sendErrorForDev = (err, res) => {
 };
 
 const sendErrorForProduction = (err, res) => {
-  return res.status(err.statusCode).render("error", {
-    status: err.status,
-    message: err.message,
+  if (err.isOperational) {
+    return res.status(err.statusCode).render("error", {
+      status: err.status,
+      message: err.message,
+    });
+  }
+
+  return res.status(500).render("error", {
+    status: "error",
+    message: "Something went wrong on the server.",
   });
 };
 

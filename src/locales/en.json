@@ -1,0 +1,26 @@
+{
+  "auth": {
+    "register": {
+      "title": "Register",
+      "heading": "Create an account",
+      "subtitle": "Create your account to get started.",
+      "username": {
+        "label": "User name",
+        "placeholder": "Enter your username"
+      },
+      "email": {
+        "label": "Email address",
+        "placeholder": "Enter your email"
+      },
+      "password": {
+        "label": "Password",
+        "placeholder": "Enter your password"
+      },
+      "confirmPassword": {
+        "label": "Confirm password",
+        "placeholder": "Confirm your password"
+      },
+      "submit": "Register"
+    }
+  }
+}

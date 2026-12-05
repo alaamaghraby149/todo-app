@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>" dir="<%= dir %>">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/app.css" />
+    <title><%= t('auth.register.title') %></title>
+  </head>
+  <body>
+    <div class="bg-bg min-h-screen py-12 sm:py-16 lg:py-20">
+      <div class="container mx-auto px-5 sm:px-8 max-w-5xl">
+        <div class="title mb-8 sm:mb-10">
+          <h1
+            class="text-3xl sm:text-4xl font-bold tracking-[0.04em] leading-tight"
+          >
+            <%= t('auth.register.heading') %>
+          </h1>
+          <p class="text-sm text-gray-500 mt-2">
+            <%= t('auth.register.subtitle') %>
+          </p>
+        </div>
+
+        <form
+          class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6"
+          method="POST"
+          action="/register"
+        >
+          <div class="form-field">
+            <label for="username"
+              ><%= t('auth.register.username.label') %></label
+            >
+            <input
+              id="username"
+              name="username"
+              type="text"
+              placeholder="<%= t('auth.register.username.placeholder') %>"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="email"><%= t('auth.register.email.label') %></label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="<%= t('auth.register.email.placeholder') %>"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="password"
+              ><%= t('auth.register.password.label') %></label
+            >
+            <input
+              id="password"
+              name="password"
+              type="password"
+              placeholder="<%= t('auth.register.password.placeholder') %>"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="confirmpassword"
+              ><%= t('auth.register.confirmPassword.label') %></label
+            >
+            <input
+              id="confirmpassword"
+              name="confirmPassword"
+              type="password"
+              placeholder="<%= t('auth.register.confirmPassword.placeholder') %>"
+            />
+          </div>
+
+          <div class="md:col-span-2 mt-2">
+            <button
+              type="submit"
+              class="btn bg-primary hover:bg-primary-hover text-white text-sm font-semibold px-8 py-3 rounded-md transition-colors duration-200"
+            >
+              <%= t('auth.register.submit') %>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

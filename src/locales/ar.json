@@ -1,0 +1,26 @@
+{
+  "auth": {
+    "register": {
+      "title": "إنشاء حساب",
+      "heading": "إنشاء حساب جديد",
+      "subtitle": "أنشئ حسابك للبدء.",
+      "username": {
+        "label": "اسم المستخدم",
+        "placeholder": "أدخل اسم المستخدم"
+      },
+      "email": {
+        "label": "البريد الإلكتروني",
+        "placeholder": "أدخل بريدك الإلكتروني"
+      },
+      "password": {
+        "label": "كلمة المرور",
+        "placeholder": "أدخل كلمة المرور"
+      },
+      "confirmPassword": {
+        "label": "تأكيد كلمة المرور",
+        "placeholder": "أعد إدخال كلمة المرور"
+      },
+      "submit": "تسجيل"
+    }
+  }
+}
