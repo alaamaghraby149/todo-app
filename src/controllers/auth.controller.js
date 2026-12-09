@@ -1,5 +1,7 @@
 const asyncHandler = require("express-async-handler");
 const AuthService = require('../services/auth.service')
+const { sendMail } = require('../services/mail.service');
+
 
 exports.showRegisterPage = (req, res) => {
   res.render("auth/register");
@@ -49,3 +51,46 @@ exports.postLoginPage = asyncHandler(async (req, res) => {
     throw error
   }
 })
+
+exports.showForgotPasswordPage = (req, res) => {
+  res.render("auth/forgotPassword");
+};
+
+exports.showCheckEmailPage = (req, res) => {
+  res.render("auth/checkEmail");
+};
+
+exports.postRequestPasswordReset = asyncHandler(async (req, res, next)=>{
+  const {email} = req.body
+
+  await AuthService.requestPasswordReset(email)
+
+  res.render("auth/checkEmail")
+
+})
+
+exports.showResetPasswordPage = asyncHandler(async (req, res) => {
+  const isValid = await AuthService.verifyResetToken(req.params.token)
+
+  if (!isValid) {
+    return res.status(400).render('auth/linkExpired')
+  }
+
+  res.render('auth/resetPassword', { token: req.params.token })
+})
+
+exports.postResetPassword = asyncHandler(async (req, res) => {
+  try {
+    await AuthService.resetPassword(req.params.token, req.body.password)
+    return res.redirect('/login')
+  } catch (error) {
+    if (error.code === 'INVALID_OR_EXPIRED_TOKEN') {
+      return res.status(400).render('auth/linkExpired')
+    }
+    throw error
+  }
+})
+
+
+
+

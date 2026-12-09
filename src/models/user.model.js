@@ -4,7 +4,7 @@ const SALT_WORK_FACTOR = 10;
 
 const UserSchema = new mongoose.Schema(
   {
-    username: {
+    name: {
       type: String,
       required: [true, "Name required"],
       trim: true,
@@ -14,7 +14,7 @@ const UserSchema = new mongoose.Schema(
     email: {
       type: String,
       required: [true, "E-mail is required"],
-      unique: true,
+      unique: [true, "This email is already exists"], 
       trim: true,
       lowercase: true,
       maxlength: [254, "Too long email"],
@@ -25,8 +25,11 @@ const UserSchema = new mongoose.Schema(
       minlength: [8, "Password must be at least 8 characters"],
       select: false,
     },
+    passwordResetToken: String,
+passwordResetExpires: Date,
   },
   { timestamps: true },
+  { strict: false }
 );
 
 UserSchema.pre("save", async function () {

@@ -1,0 +1,77 @@
+<div
+    class="lg:py-1 lg:px-2 py-4 px-3 relative flex justify-between items-center border-b border-border-subtle lg:border-0">
+
+    <div class="logo px-2">
+      <p class="font-bold text-[20px]">Todo App</p>
+    </div>
+
+    <i id="burgerIcon" onclick="openMenu()"
+      class="fa-solid fa-bars cursor-pointer burger block lg:hidden lg:before:hidden"></i>
+
+    <div id="menuOverlay" onclick="closeMenu()"
+      class="fixed inset-0 z-40 bg-black/40 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden">
+    </div>
+
+    <div id="mobileMenu" class="auth shadow fixed top-0 inset-s-0 z-50 flex flex-col justify-between w-75 h-full bg-surface gap-2
+         transition-transform duration-300 ease-in-out
+         -translate-x-full rtl:translate-x-full lg:hidden">
+      <div>
+        <!-- MENU -->
+        <div class="flex items-center justify-between px-2 py-3 border-b-2 border-border-subtle">
+          <p class="font-bold text-[14px]">
+            <%= t('auth.login.menu') %>
+          </p>
+          <i id="closeBtn" onclick="closeMenu()" class="fa-solid fa-xmark text-[12px] cursor-pointer"></i>
+        </div>
+
+        <!-- BUTTONS 1 -->
+        <div class="flex flex-col items-center justify-center gap-1 w-full mt-2">
+          <a href="/login"
+            class="whitespace-nowrap w-50 border border-border text-text-secondary text-sm font-semibold px-4 py-3 my-2 rounded-xl text-center transition-colors duration-200">
+            <%= t('auth.login.submit') %>
+          </a>
+
+          <a href="/register"
+            class="whitespace-nowrap w-50  bg-primary hover:bg-primary-hover text-white text-sm font-semibold px-4 py-3  rounded-xl text-center transition-colors duration-200">
+            <%= t('auth.register.submit') %>
+          </a>
+        </div>
+      </div>
+
+      <!-- BUTTONS 2 -->
+      <div class="py-5 border-t border-border-subtle flex flex-col gap-3 px-3 w-75">
+        <p class="text-text-muted text-md-start">
+          <%= t('auth.register.language') %>
+        </p>
+
+        <div class="flex bg-border-subtle items-center gap-1 p-1 w-full rounded-lg mx-auto">
+
+          <button type="button" aria-current="<%= lang === 'en' ? 'true' : 'false' %>"
+            class="flex-1 cursor-pointer py-2 px-2 rounded-md text-sm font-semibold transition-all duration-200 <%= lang === 'en' ? 'bg-white shadow-sm text-black' : 'text-text-secondary' %>">
+            <%= t('auth.register.english') %>
+          </button>
+
+          <button type="button" aria-current="<%= lang === 'ar' ? 'true' : 'false' %>"
+            class="flex-1 cursor-pointer py-2 px-2 rounded-md text-sm font-semibold transition-all duration-200 <%= lang === 'ar' ? 'bg-white shadow-sm text-black' : 'text-text-secondary' %>">
+            <%= t('auth.register.arabic') %>
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+
+    <div class="auth hidden lg:flex items-center gap-2">
+
+      <a href="/login"
+        class="whitespace-nowrap hover:bg-primary-soft  text-secondary text-sm font-semibold px-8 py-3 my-2 rounded-md transition-colors duration-200">
+        <%= t('auth.register.loginBtn') %>
+      </a>
+
+      <a href="/register"
+        class="whitespace-nowrap  bg-primary hover:bg-primary-hover text-white text-sm font-semibold px-8 py-3 my-2 rounded-md transition-colors duration-200">
+        <%= t('auth.register.signupBtn') %>
+      </a>
+
+    </div>
+  </div>
