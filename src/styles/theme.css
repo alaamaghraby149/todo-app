@@ -1,21 +1,43 @@
 @theme {
-  /* Primary */
-  --color-primary: #4f46e5;
-  --color-primary-hover: #4338ca;
+  /* Fonts */
+  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
 
-  /* Background */
-  --color-bg: #f8fafc;
-  --color-surface: #ffffff;
+  /* Brand */
+  --color-primary: #2557D6;
+  --color-primary-hover: #1A3F9E;
+  --color-primary-soft: #EAF0FD;
 
   /* Text */
-  --color-text-main: #0f172a;
-  --color-text-secondary: #64748b;
+  --color-text: #1B1F24;
+  --color-text-secondary: #3B434D;
+  --color-text-muted: #5B6470;
+  --color-icon-muted: #8A939E;
 
-  /* Borders */
-  --color-border: #e2e8f0;
+  /* Surfaces & borders */
+  --color-background: #F4F5F7;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #FAFBFC;
+  --color-border: #E3E5E8;
+  --color-border-strong: #D5D9DE;
+  --color-border-subtle: #EEF0F2;
+  --color-border-dashed: #C4C9CF;
 
   /* Status */
-  --color-success: #16a34a;
-  --color-danger: #dc2626;
-  --color-warning: #d97706;
+  --color-success: #1E6B3A;
+  --color-success-soft: #E9F6EE;
+  --color-success-border: #B7E0C4;
+
+  --color-danger: #9F1F14;
+  --color-danger-strong: #B42318;
+  --color-danger-input: #C0392B;
+  --color-danger-soft: #FDECEC;
+  --color-danger-border: #F1C5C2;
+
+  --color-warning: #8A4B00;
+  --color-warning-soft: #FFF4E0;
+  --color-neutral-soft: #EEF1F4;
+
+  /* Effects */
+  --color-overlay: rgb(20 24 30 / 0.55);
+  --shadow-dialog: 0 20px 50px rgb(0 0 0 / 0.25);
 }

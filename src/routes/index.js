@@ -1,5 +1,5 @@
 const express = require("express");
-const registerRoute = require("./auth.route");
+const registerRoute = require("./register.route");
 
 const router = express.Router();
 

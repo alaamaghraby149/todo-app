@@ -5,7 +5,7 @@
       "heading": "Create an account",
       "subtitle": "Create your account to get started.",
       "username": {
-        "label": "User name",
+        "label": "name",
         "placeholder": "Enter your username"
       },
       "email": {
@@ -20,7 +20,46 @@
         "label": "Confirm password",
         "placeholder": "Confirm your password"
       },
-      "submit": "Register"
+      "submit": "Create account",
+      "haveAcc": "have an account?",
+      "login": "login",
+      "menu": "Menu",
+      "language": "language",
+      "english": "English",
+      "arabic": "Arabic",
+      "loginBtn": "login",
+      "signupBtn": "sign up"
+    },
+    "login": {
+      "title": "log in",
+      "heading": "Welcome again",
+      "subtitle": "Please, log in to see your todos",
+      "email": {
+        "label": "Email address",
+        "placeholder": "Enter your email"
+      },
+      "password": {
+        "label": "Password",
+        "placeholder": "Enter your password"
+      },
+      "submit": "Log in",
+      "haveAcc": "do not have account?",
+      "signup": "Sign up",
+      "menu": "Menu"
+    },
+    "errors": {
+      "usernameRequired": "Name is required",
+      "usernameShort": "Name is too short (minimum 3 characters)",
+      "usernameLong": "Name is too long (maximum 15 characters)",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Please enter a valid email address",
+      "emailLong": "Email is too long",
+      "emailExists": "This email is already exists",
+      "passwordRequired": "Password is required",
+      "passwordShort": "Password must be at least 8 characters",
+      "confirmRequired": "Please confirm your password",
+      "passwordMismatch": "Passwords do not match",
+      "invalidCredentials": "Invalid email or password"
     }
   }
 }

@@ -1,31 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-</head>
-<body>
-    <% if (errors.length) { %>
-    <div class="error-message w-full md:w-3/4 mx-auto">
-        <div class="flex items-start gap-3">
-            <i class="fa-solid fa-circle-exclamation mt-1"></i>
-
-            <ul class="flex flex-col gap-2">
-                <% errors.forEach(function (msg) { %>
-                    <li><%= msg %></li>
-                <% }) %>
-            </ul>
-        </div>
+<% if (errors?.general) { %>
+  <div class="error-message my-3 w-60! mx-auto mb-3">
+    <div class="flex items-start gap-3">
+      <i class="fa-solid fa-circle-exclamation mt-1"></i>
+      <p><%= errors.general.msg %></p>
     </div>
+  </div>
 <% } %>
-
-    <!-- <div class="">
-        <div class="error border-danger">
-            <p class="py-1.5 px-3 text-white">Error</p>
-        </div>
-        <div class="error-desc">
-            <p class="">failed</p>
-        </div>
-    </div> -->
-</body>
-</html>

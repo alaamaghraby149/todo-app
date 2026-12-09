@@ -7,7 +7,7 @@ module.exports = (req, res, next) => {
   req.lang = languageOfRequest;
   res.locals.lang = languageOfRequest;
   res.locals.dir = getDirection(languageOfRequest);
-
-  res.locals.t = (key, params) => translate(languageOfRequest, key, params);
+  req.t = (key, params) => translate(languageOfRequest, key, params);
+  res.locals.t = req.t;
   next();
 };

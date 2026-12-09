@@ -1,40 +1,87 @@
 const { body } = require("express-validator");
 const validatorMiddleware = require("../../middlewares/validation.middleware");
 
-exports.postUserData = [
-  body("username")
+exports.postRegisterData = [
+  body("name")
     .trim()
     .notEmpty()
-    .withMessage("User name is required")
+    .withMessage("auth.errors.usernameRequired")
     .isLength({ min: 3 })
-    .withMessage("Too short user name")
+    .withMessage("auth.errors.usernameShort")
     .isLength({ max: 15 })
-    .withMessage("Too long user name"),
+    .withMessage("auth.errors.usernameLong"),
 
   body("email")
     .trim()
     .notEmpty()
-    .withMessage("E-mail is required")
+    .withMessage("auth.errors.emailRequired")
     .isEmail()
-    .withMessage("Enter valid email")
+    .withMessage("auth.errors.emailInvalid")
     .isLength({ max: 254 })
-    .withMessage("Too long email"),
+    .withMessage("auth.errors.emailLong"),
 
   body("password")
     .notEmpty()
-    .withMessage("Password is required")
+    .withMessage("auth.errors.passwordRequired")
     .isLength({ min: 8 })
-    .withMessage("Too short password"),
+    .withMessage("auth.errors.passwordShort"),
 
   body("confirmPassword")
     .notEmpty()
-    .withMessage("Confirm password is required")
+    .withMessage("auth.errors.confirmRequired")
     .custom((value, { req }) => {
       if (value === req.body.password) {
         return true;
       } else {
-        throw new Error("Passwords do not match");
+        throw new Error("auth.errors.passwordMismatch");
       }
     }),
+  validatorMiddleware,
+];
+
+exports.postLoginData = [
+
+  body("email")
+    .trim()
+    .notEmpty()
+    .withMessage("auth.errors.emailRequired")
+    .isEmail()
+    .withMessage("auth.errors.emailInvalid"),
+
+  body("password")
+    .notEmpty()
+    .withMessage("auth.errors.passwordRequired"),
+
+  validatorMiddleware,
+];
+
+exports.passwordReset = [
+  body("email")
+    .trim()
+    .notEmpty()
+    .withMessage("auth.errors.emailRequired")
+    .isEmail()
+    .withMessage("auth.errors.emailInvalid"),
+
+    validatorMiddleware,
+]
+
+exports.resetPassword = [
+  body("password")
+    .notEmpty()
+    .withMessage("auth.errors.passwordRequired")
+    .isLength({ min: 8 })
+    .withMessage("auth.errors.passwordShort"),
+
+  body("confirmPassword")
+    .notEmpty()
+    .withMessage("auth.errors.confirmRequired")
+    .custom((value, { req }) => {
+      if (value !== req.body.password) {
+        throw new Error("auth.errors.passwordMismatch");
+      }
+      return true;
+    }),
+
   validatorMiddleware,
 ];
