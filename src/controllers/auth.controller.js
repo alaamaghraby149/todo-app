@@ -23,3 +23,29 @@ exports.postRegisterPage = asyncHandler(async (req, res) => {
   }
 })
 
+exports.showLoginPage = (req, res) => {
+  res.render("auth/login");
+};
+
+exports.postLoginPage = asyncHandler(async (req, res) => {
+  const { email, password } = req.body
+
+  try {
+    const user = await AuthService.loginUser(email, password)
+
+    req.session.isLoggedIn = true
+    req.session.user = user
+    return req.session.save(() => {
+      res.redirect('/')
+    })
+  } catch (error) {
+    if (error.code === 'INVALID_CREDENTIALS') {
+      req.flash('errors', {
+        general: { msg: req.t('auth.errors.invalidCredentials') },
+      })
+      req.flash('old', { email })
+      return res.redirect('/login')
+    }
+    throw error
+  }
+})

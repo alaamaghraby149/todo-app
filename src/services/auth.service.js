@@ -12,6 +12,21 @@ class AuthService {
     const user = await User.create({ email, password, name });
     return { id: user.id, email: user.email };
   }
+
+  async loginUser(email, password) {
+    const user = await User.findOne({ email }).select("+password");
+
+    const isMatch = user && (await bcrypt.compare(password, user.password));
+    if (!isMatch) {
+      throw new AppError(
+        "Invalid email or password",
+        401,
+        "INVALID_CREDENTIALS",
+      );
+    }
+
+    return { id: user.id, email: user.email };
+  }
 }
 
 module.exports = new AuthService();
