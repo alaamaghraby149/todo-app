@@ -15,14 +15,6 @@ const handleDuplicateKeyError = (err) => {
   return new AppError(`Duplicate value: This field already exists.`, 409);
 };
 
-const handleJsonWebTokenError = (err) => {
-  return new AppError(`Invalid token. Please log in again.`, 401);
-};
-
-const handleTokenExpiredError = (err) => {
-  return new AppError(`Your token has expired. Please log in again.`, 401);
-};
-
 const handleSyntaxError = (err) => {
   return new AppError(`Invalid JSON format in request body.`, 400);
 };
@@ -36,6 +28,10 @@ const handleReferenceError = (err) => {
 };
 
 const globalError = (err, req, res, next) => {
+  // Log unexpected errors BEFORE they get replaced by AppError below,
+  // otherwise the original stack trace is lost
+  if (!err.isOperational) console.error("UNEXPECTED ERROR:", err);
+
   if (err.name === "CastError") err = handleCastError(err);
 
   if (err.name === "ValidationError") err = handleValidationError(err);
@@ -48,18 +44,28 @@ const globalError = (err, req, res, next) => {
 
   if (err.name === "ReferenceError") err = handleReferenceError(err);
 
-  err.statusCode = err.statusCode || 500; // number
-  err.status = err.status || "error"; //status word
+  err.statusCode = err.statusCode || 500;
+  err.status = err.status || "error";
 
-  if (process.env.NODE_ENV === "development") {
-    sendErrorForDev(err, res);
-  } else {
-    sendErrorForProduction(err, res);
+  // Not found page
+  if (err.statusCode === 404) {
+    return res.status(404).render("404");
   }
+
+  // Server error page (any 5xx)
+  if (err.statusCode >= 500) {
+    return res.status(err.statusCode).render("500");
+  }
+
+  // Other 4xx errors
+  if (process.env.NODE_ENV === "development") {
+    return sendErrorForDev(err, res);
+  }
+  return sendErrorForProduction(err, res);
 };
 
 const sendErrorForDev = (err, res) => {
-  return res.status(err.statusCode).render("error", {
+  return res.status(err.statusCode).json({
     status: err.status,
     error: err,
     message: err.message,
@@ -68,7 +74,7 @@ const sendErrorForDev = (err, res) => {
 };
 
 const sendErrorForProduction = (err, res) => {
-  return res.status(err.statusCode).render("error", {
+  return res.status(err.statusCode).json({
     status: err.status,
     message: err.message,
   });
