@@ -35,11 +35,11 @@ const handleReferenceError = (err) => {
   return new AppError(`An unexpected reference error occurred.`, 500);
 };
 
-const handleInternalServerError = (err) => {
-  return new AppError("Something went wrong on the server.", 500);
-};
+const globalError = (err, req, res, next) => {
+  // Log unexpected errors BEFORE they get replaced by AppError below,
+  // otherwise the original stack trace is lost
+  if (!err.isOperational) console.error("UNEXPECTED ERROR:", err);
 
-const globalError = (err, req, res, next) => {  
   if (err.name === "CastError") err = handleCastError(err);
 
   if (err.name === "ValidationError") err = handleValidationError(err);
@@ -56,21 +56,28 @@ const globalError = (err, req, res, next) => {
 
   if (err.name === "ReferenceError") err = handleReferenceError(err);
 
-  // Handle unexpected server errors
-  if (!err.statusCode) err = handleInternalServerError(err);
-
   err.statusCode = err.statusCode || 500;
   err.status = err.status || "error";
 
-  if (process.env.NODE_ENV === "development") {
-    sendErrorForDev(err, res);
-  } else {
-    sendErrorForProduction(err, res);
+  // Not found page
+  if (err.statusCode === 404) {
+    return res.status(404).render("404");
   }
+
+  // Server error page (any 5xx)
+  if (err.statusCode >= 500) {
+    return res.status(err.statusCode).render("500");
+  }
+
+  // Other 4xx errors
+  if (process.env.NODE_ENV === "development") {
+    return sendErrorForDev(err, res);
+  }
+  return sendErrorForProduction(err, res);
 };
 
 const sendErrorForDev = (err, res) => {
-  return res.status(err.statusCode).render("error", {
+  return res.status(err.statusCode).json({
     status: err.status,
     error: err,
     message: err.message,
@@ -79,16 +86,9 @@ const sendErrorForDev = (err, res) => {
 };
 
 const sendErrorForProduction = (err, res) => {
-  if (err.isOperational) {
-    return res.status(err.statusCode).render("error", {
-      status: err.status,
-      message: err.message,
-    });
-  }
-
-  return res.status(500).render("error", {
-    status: "error",
-    message: "Something went wrong on the server.",
+  return res.status(err.statusCode).json({
+    status: err.status,
+    message: err.message,
   });
 };
 

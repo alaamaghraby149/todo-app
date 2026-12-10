@@ -78,23 +78,30 @@
       "backToLogin": "Back to login"
     },
     "checkEmail": {
-  "heading": "Check your email",
-  "subtitle": "If your email is registered with us, you’ll receive a password reset link. The link is valid for one hour.",
-  "desc": "Didn't receive anything? Check your spam folder or try sending it again.",
-  "submit": "Back to Login"
+      "heading": "Check your email",
+      "subtitle": "If your email is registered with us, you’ll receive a password reset link. The link is valid for one hour.",
+      "desc": "Didn't receive anything? Check your spam folder or try sending it again.",
+      "submit": "Back to Login"
     },
-  "newLink": {
-    "title": "New link",
-    "heading": "This link is not valid",
-    "desc": "It may have expired or already been used. Request a new link",
-    "submit": "Request a new link"
+    "newLink": {
+      "title": "New link",
+      "heading": "This link is not valid",
+      "desc": "It may have expired or already been used. Request a new link",
+      "submit": "Request a new link"
+    }
+  },
+  "404": {
+    "title": "Not found",
+    "heading": "404",
+    "subtitle": "Page not found",
+    "desc": "Wrong link, or the task is not yours",
+    "submit": "Back to login"
+  },
+  "500": {
+    "title": "Server error",
+    "heading": "500",
+    "subtitle": "Something went wrong on our end",
+    "desc": "Please try again. If the problem persists, it's on our side and we're working on it.",
+    "submit": "Back to login"
   }
-},
-"404": {
-  "title": "Not found",
-  "heading": "404",
-  "subtitle": "Page not found",
-  "desc": "Wrong link, or the task is not yours",
-  "submit": "Back to tasks"
-}
 }

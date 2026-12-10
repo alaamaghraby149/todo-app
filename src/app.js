@@ -7,6 +7,7 @@ const languageMiddleware = require("./middlewares/language.middleware");
 const setLocalsMiddleware = require("./middlewares/setLocals.middleware");
 const errorMiddleware = require("./middlewares/globalErrors.middleware");
 const authRoutes = require("./routes");
+const AppError = require("./utils/appError");
 // Views
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
@@ -31,6 +32,11 @@ app.use(setLocalsMiddleware);
 
 // Routes
 app.use(authRoutes);
+
+// Unhandled routes
+app.use((req, res, next) => {
+  next(new AppError(`Can't find ${req.originalUrl}`, 404));
+});
 
 // Error Handler
 app.use(errorMiddleware);
