@@ -44,19 +44,21 @@
           <%= t('auth.register.language') %>
         </p>
 
-        <div class="flex bg-border-subtle items-center gap-1 p-1 w-full rounded-lg mx-auto">
-
-          <button type="button" aria-current="<%= lang === 'en' ? 'true' : 'false' %>"
-            class="flex-1 cursor-pointer py-2 px-2 rounded-md text-sm font-semibold transition-all duration-200 <%= lang === 'en' ? 'bg-white shadow-sm text-black' : 'text-text-secondary' %>">
-            <%= t('auth.register.english') %>
-          </button>
-
-          <button type="button" aria-current="<%= lang === 'ar' ? 'true' : 'false' %>"
-            class="flex-1 cursor-pointer py-2 px-2 rounded-md text-sm font-semibold transition-all duration-200 <%= lang === 'ar' ? 'bg-white shadow-sm text-black' : 'text-text-secondary' %>">
-            <%= t('auth.register.arabic') %>
-          </button>
-
-        </div>
+        <form action="/language" method="POST">
+          <div class="flex bg-border-subtle items-center gap-1 p-1 w-full rounded-lg mx-auto">
+  
+            <button type="submit" name="lang" value="en" aria-current="<%= lang === 'en' ? 'true' : 'false' %>"
+              class="flex-1 cursor-pointer py-2 px-2 rounded-md text-sm font-semibold transition-all duration-200 <%= lang === 'en' ? 'bg-white shadow-sm text-black' : 'text-text-secondary' %>">
+              <%= t('auth.register.english') %>
+            </button>
+  
+            <button type="submit" name="lang" value="ar" aria-current="<%= lang === 'ar' ? 'true' : 'false' %>"
+              class="flex-1 cursor-pointer py-2 px-2 rounded-md text-sm font-semibold transition-all duration-200 <%= lang === 'ar' ? 'bg-white shadow-sm text-black' : 'text-text-secondary' %>">
+              <%= t('auth.register.arabic') %>
+            </button>
+  
+          </div>
+        </form>
       </div>
 
     </div>

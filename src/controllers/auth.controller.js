@@ -1,6 +1,5 @@
 const asyncHandler = require("express-async-handler");
 const AuthService = require("../services/auth.service");
-const { sendMail } = require("../services/mail.service");
 
 exports.showRegisterPage = (req, res) => {
   res.render("auth/register");
