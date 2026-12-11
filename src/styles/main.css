@@ -2,7 +2,9 @@
 
 @import "./theme.css";
 
-@import "./form.css";
+@import "./components/form.css";
+
+@import "./components/components.css";
 
 @import "./components/alerts.css";
 

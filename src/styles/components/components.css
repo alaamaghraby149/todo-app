@@ -1,0 +1,25 @@
+@layer components {
+  .auth-container {
+    @apply bg-surface mx-auto px-5 lg:px-8 w-2xs! md:w-md! lg:w-xl! border border-border py-1 rounded-[18px];
+  }
+
+  .have-acc {
+    @apply flex items-center justify-center mt-4 gap-1 text-[14px] lg:text-[16px];
+  }
+
+  .main-btn {
+    @apply bg-primary hover:bg-primary-hover text-white text-sm font-semibold px-8 py-3 my-2 rounded-md transition-colors duration-200;
+  }
+
+  .auth-title {
+    @apply lg:mb-5 mb-7 text-center;
+  }
+
+  .auth-heading {
+    @apply text-2xl lg:text-4xl font-bold tracking-[0.04em] leading-tight;
+  }
+
+  .auth-subtitle {
+    @apply text-gray-500 mt-2 text-xs lg:text-sm;
+  }
+}

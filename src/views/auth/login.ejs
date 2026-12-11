@@ -6,18 +6,18 @@
   <%- include('../includes/authNavbar.ejs') %>
 
   <div class="bg-background  min-h-screen  py-4 lg:py-8">
-    <div class="title lg:mb-5 mb-7 text-center">
-      <h1 class="text-3xl lg:text-4xl font-bold tracking-[0.04em] leading-tight">
+    <div class="auth-title">
+      <h1 class="auth-heading">
         <%= t('auth.login.heading') %>
       </h1>
-      <p class="text-sm text-gray-500 mt-2">
+      <p class="auth-subtitle">
         <%= t('auth.login.subtitle') %>
       </p>
     </div>
 
     
     <%- include('../includes/errorMessage.ejs') %>
-    <div class="container">
+    <div class="auth-container">
       <div class="flex flex-col py-2 w-full">
 
 
@@ -50,7 +50,7 @@
 
           <div class="mt-2">
             <button type="submit"
-              class="w-full bg-primary hover:bg-primary-hover text-white text-sm font-semibold px-8 py-3 my-2 rounded-md transition-colors duration-200">
+              class="w-full main-btn">
               <%= t('auth.login.submit') %>
             </button>
           </div>
@@ -59,7 +59,7 @@
       </div>
     </div>
 
-    <div class="flex items-center justify-center mt-4 gap-1">
+    <div class="have-acc">
       <p class="text-text-secondary">
         <%= t('auth.login.haveAcc') %>
       </p>
