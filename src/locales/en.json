@@ -79,7 +79,7 @@
     },
     "checkEmail": {
   "heading": "Check your email",
-  "subtitle": "If your email is registered with us, you’ll receive a password reset link. The link is valid for one hour.",
+  "subtitle": "If your <strong>{email}</strong> is registered with us, you’ll receive a password reset link. The link is valid for one hour.",
   "desc": "Didn't receive anything? Check your spam folder or try sending it again.",
   "submit": "Back to Login"
     },
