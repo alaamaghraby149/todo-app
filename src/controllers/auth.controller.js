@@ -36,7 +36,8 @@ exports.postLoginPage = asyncHandler(async (req, res) => {
     const user = await AuthService.loginUser(email, password)
 
     req.session.isLoggedIn = true
-    req.session.user = user
+    req.session.userId = user.id
+    console.log('logged in userId:', req.session.userId)
     return req.session.save(() => {
       res.redirect('/')
     })
