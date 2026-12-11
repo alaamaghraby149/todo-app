@@ -52,32 +52,24 @@ exports.postLoginPage = asyncHandler(async (req, res) => {
 });
 
 exports.showForgotPasswordPage = (req, res) => {
+  // if(!req.user){
+  //   return res.redirect("/login");
+  // }
   res.render("auth/forgotPassword");
 };
 
-exports.postRequestPasswordReset = asyncHandler(async (req, res, next) => {
-  const { email } = req.body;
-
-  await AuthService.requestPasswordReset(email);
-
-  req.session.resetEmail = email;
-
-  res.render("auth/checkEmail");
-});
-
 exports.showCheckEmailPage = (req, res) => {
-  const email = req.session.resetEmail;
-
-  // Prevent direct access to the page
-  if (!email) {
-    return res.redirect("/forgotpassword");
-  }
-
-  // Remove email after retrieving it
-  delete req.session.resetEmail;
-
-  res.render("auth/checkEmail", { email });
+  res.render("auth/checkEmail");
 };
+
+exports.postRequestPasswordReset = asyncHandler(async (req, res, next)=>{
+  const {email} = req.body
+
+  await AuthService.requestPasswordReset(email)
+
+  res.render("auth/checkEmail")
+
+})
 
 exports.showResetPasswordPage = asyncHandler(async (req, res) => {
   const isValid = await AuthService.verifyResetToken(req.params.token);

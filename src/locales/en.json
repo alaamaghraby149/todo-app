@@ -45,7 +45,8 @@
       "submit": "Log in",
       "haveAcc": "do not have account?",
       "signup": "Sign up",
-      "menu": "Menu"
+      "menu": "Menu",
+      "forgotPassword": "Forgot password?"
     },
     "errors": {
       "usernameRequired": "Name is required",
