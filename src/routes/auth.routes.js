@@ -28,7 +28,7 @@ router
     authController.postRequestPasswordReset,
   );
 
-router.route("/checkemail").get(isAuth, authController.showCheckEmailPage);
+router.route("/checkemail").get(isGuest, authController.showCheckEmailPage);
 
 router
   .route("/resetpassword/:token")
