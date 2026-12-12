@@ -1,0 +1,101 @@
+{
+  "auth": {
+    "register": {
+      "title": "Register",
+      "heading": "Create an account",
+      "subtitle": "Create your account to get started.",
+      "username": {
+        "label": "name",
+        "placeholder": "Enter your username"
+      },
+      "email": {
+        "label": "Email address",
+        "placeholder": "Enter your email"
+      },
+      "password": {
+        "label": "Password",
+        "placeholder": "Enter your password"
+      },
+      "confirmPassword": {
+        "label": "Confirm password",
+        "placeholder": "Confirm your password"
+      },
+      "submit": "Create account",
+      "haveAcc": "have an account?",
+      "login": "login",
+      "menu": "Menu",
+      "language": "language",
+      "english": "English",
+      "arabic": "Arabic",
+      "loginBtn": "login",
+      "signupBtn": "sign up"
+    },
+    "login": {
+      "title": "log in",
+      "heading": "Welcome again",
+      "subtitle": "Please, log in to see your todos",
+      "email": {
+        "label": "Email address",
+        "placeholder": "Enter your email"
+      },
+      "password": {
+        "label": "Password",
+        "placeholder": "Enter your password"
+      },
+      "submit": "Log in",
+      "haveAcc": "do not have account?",
+      "signup": "Sign up",
+      "menu": "Menu",
+      "forgotPassword": "Forgot password?"
+    },
+    "errors": {
+      "usernameRequired": "Name is required",
+      "usernameShort": "Name is too short (minimum 3 characters)",
+      "usernameLong": "Name is too long (maximum 15 characters)",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Please enter a valid email address",
+      "emailLong": "Email is too long",
+      "emailExists": "This email is already exists",
+      "passwordRequired": "Password is required",
+      "passwordShort": "Password must be at least 8 characters",
+      "confirmRequired": "Please confirm your password",
+      "passwordMismatch": "Passwords do not match",
+      "invalidCredentials": "Invalid email or password"
+    },
+    "forgotPassword": {
+      "title": "change password",
+      "heading": "Forgot password?",
+      "subtitle": "Enter the email you signed upwith and we will send you a link to set a new password.",
+      "submit": "Send me a link",
+      "placeholder": "you@example.com"
+    },
+    "changePassword": {
+      "title": "Reset password",
+      "heading": "New password",
+      "subtitle": "Choose your new password for ",
+      "newPassword": "New password",
+      "confirmNewPassword": "Confirm password",
+      "submit": "Save password",
+      "backToLogin": "Back to login"
+    },
+    "checkEmail": {
+  "heading": "Check your email",
+  "subtitle": "If your <strong>{email}</strong> is registered with us, you’ll receive a password reset link. The link is valid for one hour.",
+  "desc": "Didn't receive anything? Check your spam folder or try sending it again.",
+  "submit": "Back to Login"
+    },
+  "newLink": {
+    "title": "New link",
+    "heading": "This link is not valid",
+    "desc": "It may have expired or already been used. Request a new link",
+    "submit": "Request a new link"
+  }
+},
+"404": {
+  "title": "Not found",
+  "heading": "404",
+  "subtitle": "Page not found",
+  "desc": "Wrong link, or the task is not yours",
+  "submit": "Back to tasks"
+}
+}

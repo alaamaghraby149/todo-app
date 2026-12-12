@@ -6,6 +6,7 @@ const session = require("../src/config/session");
 const languageMiddleware = require("./middlewares/language.middleware");
 const setLocalsMiddleware = require("./middlewares/setLocals.middleware");
 const errorMiddleware = require("./middlewares/globalErrors.middleware");
+const routes = require("./routes/index");
 
 // Views
 app.set("view engine", "ejs");
@@ -24,12 +25,13 @@ app.use(session);
 app.use(flash());
 
 // Language
-app.use(languageMiddleware)
+app.use(languageMiddleware);
 
 // Shared Vars (SetLocals)
 app.use(setLocalsMiddleware);
 
 // Routes
+app.use(routes);
 
 // Error Handler
 app.use(errorMiddleware);

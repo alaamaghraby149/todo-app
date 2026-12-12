@@ -1,0 +1,8 @@
+<% if (errors?.general) { %>
+  <div class="error-message my-3 w-60! mx-auto mb-3">
+    <div class="flex items-start gap-3">
+      <i class="fa-solid fa-circle-exclamation mt-1"></i>
+      <p><%= errors.general.msg %></p>
+    </div>
+  </div>
+<% } %>

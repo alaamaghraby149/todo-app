@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>" dir="<%= dir %>">
+  <%- include('../includes/head', { titleKey: 'auth.login.title' }) %>
+
+<body>
+  <%- include('../includes/authNavbar.ejs') %>
+
+  <div class="bg-background  min-h-screen  py-4 lg:py-8">
+    <div class="auth-title">
+      <h1 class="auth-heading">
+        <%= t('auth.login.heading') %>
+      </h1>
+      <p class="auth-subtitle">
+        <%= t('auth.login.subtitle') %>
+      </p>
+    </div>
+
+    
+    <%- include('../includes/errorMessage.ejs') %>
+    <div class="auth-container">
+      <div class="flex flex-col py-2 w-full">
+
+
+        <form novalidate method="POST" action="/login">
+
+          <div class="form-field">
+            <label for="email">
+              <%= t('auth.login.email.label') %>
+            </label>
+            <input class="<%= errors?.email? 'border-2 border-danger': 'border-2 border-border' %>" id="email"
+              name="email" type="email" value="<%= old.email || '' %>"
+              placeholder="<%= t('auth.register.email.placeholder') %>" />
+              <p class="text-red-500 text-xs mt-1 font-semibold">
+
+              </p>
+          </div>
+
+          <div class="form-field">
+            <label for="password">
+              <%= t('auth.login.password.label') %>
+            </label>
+            <input class="<%= errors?.password? 'border-2 border-danger': 'border-2 border-border' %>" id="password"
+              name="password" type="password" placeholder="<%= t('auth.login.password.placeholder') %>" />
+              <p class="text-red-500 text-xs mt-1 font-semibold">
+
+              </p>
+
+              <a href="/forgotPassword" class="text-[12px] underline mt-1 text-primary"><%= t('auth.login.forgotPassword') %></a>
+          </div>
+
+          <div class="mt-2">
+            <button type="submit"
+              class="w-full main-btn">
+              <%= t('auth.login.submit') %>
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+
+    <div class="have-acc">
+      <p class="text-text-secondary">
+        <%= t('auth.login.haveAcc') %>
+      </p>
+      <a href="/register" class="text-primary hover:text-primary-hover underline font-semibold">
+        <%= t('auth.login.signup') %>
+      </a>
+    </div>
+  </div>
+
+<%- include('../includes/end.ejs') %>
