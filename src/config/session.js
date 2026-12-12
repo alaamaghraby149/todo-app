@@ -1,6 +1,5 @@
 const session = require('express-session')
 const { MongoStore } = require('connect-mongo');
-const mongoose = require('mongoose');
 
 module.exports = session({
   secret: process.env.SESSION_SECRET,
