@@ -22,4 +22,18 @@
   .auth-subtitle {
     @apply text-gray-500 mt-2 text-xs lg:text-sm;
   }
+
+  .nav-link {
+    @apply py-3 px-5 rounded-md text-text-secondary;
+  }
+  .nav-link i {
+    @apply mr-5;
+  }
+  .active {
+    @apply bg-primary/10 font-semibold! text-primary;
+  }
+
+  .hover-effect {
+    @apply transition-all duration-300 ease-in-out;
+  }
 }
