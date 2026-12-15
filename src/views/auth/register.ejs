@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="<%= lang %>" dir="<%= dir %>">
-  <%- include('../includes/head', { titleKey: 'auth.register.title' }) %>
+  <%- include('../partials/layout/head.ejs', { titleKey: 'auth.register.title' }) %>
 
 <body>
   <%- include('../includes//authNavbar.ejs') %>
@@ -99,4 +99,4 @@
     </div>
   </div>
 
-<%- include('../includes/end.ejs') %>
+<%- include('../partials/layout/end.ejs') %>

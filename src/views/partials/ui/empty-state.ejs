@@ -1,0 +1,13 @@
+<div class="w-full bg-white border border-border border-dashed flex flex-col gap-3 items-center justify-center p-14">
+  <i class="<%= icon %> text-5xl text-text-secondary"></i>
+  <p class="text-[24px] font-bold"><%= title %></p>
+  <p class="text-[14px] text-text-secondary w-95 text-center"><%= description %></p>
+
+  <% if (locals.actions && actions.length) { %>
+    <div class="flex items-center gap-2">
+      <% actions.forEach(action => { %>
+        <a href="<%= action.href %>" class="<%= action.class %>"><%= action.label %></a>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
