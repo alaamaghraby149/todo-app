@@ -8,6 +8,7 @@ const isAuth = asyncHandler(async(req, res, next) => {
         return req.session.destroy(() => res.redirect('/login'))
     }
     req.user = user
+    res.locals.currentUser = user
     return next()
 })
 

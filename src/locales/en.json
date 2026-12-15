@@ -111,5 +111,16 @@
     "arabic": "العربية",
     "username": "{name}",
     "email": "{email}"
+  },
+  "todo": {
+  "title": "Todos",
+  "count": "todos",
+  "add": "Add Todo",
+  "empty": {
+    "title": "No todos yet",
+    "description": "Start with your first todo. You can split it into subtasks and put it in a group.",
+    "addFirst": "Add your first todo",
+    "createGroup": "Create a group first"
   }
+}
 }
