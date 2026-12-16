@@ -39,7 +39,8 @@ const handleInternalServerError = (err) => {
   return new AppError("Something went wrong on the server.", 500);
 };
 
-const globalError = (err, req, res, next) => {  
+const globalError = (err, req, res, next) => {
+  console.log("ERROR IS ", err)  
   if (err.name === "CastError") err = handleCastError(err);
 
   if (err.name === "ValidationError") err = handleValidationError(err);

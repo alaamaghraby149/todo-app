@@ -3,7 +3,7 @@
   <%- include('../partials/layout/head.ejs', { titleKey: 'auth.register.title' }) %>
 
 <body>
-  <%- include('../includes//authNavbar.ejs') %>
+  <%- include('../partials/layout/authNavbar.ejs') %>
 
   <div class="bg-background  min-h-screen  py-4 lg:py-8">
     <div class="auth-title">
@@ -27,9 +27,9 @@
               name="name" type="text" value="<%= old.name || '' %>"
               placeholder="<%= t('auth.register.username.placeholder') %>" />
 
-            <% if (errors?.username) { %>
+            <% if (errors?.name) { %>
               <p class="text-red-500 text-xs mt-1 font-semibold">
-                <%= errors.username.msg %>
+                <%= errors.name.msg %>
               </p>
               <% } %>
           </div>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>" dir="<%= dir %>">
+<%- include('../partials/layout/head.ejs', { titleKey: 'todos.new.title' }) %>
+
+  <body class="bg-background">
+    <%- include('../partials/layout/header.ejs') %>
+
+      <div class="py-4 lg:py-8">
+          <div class="container mx-auto px-7 md:px-8 lg:px-80">
+            <div class="flex flex-col gap-3 lg:gap-5">
+              <a href="/todos" class="flex items-center gap-2 text-primary">
+                <%= t('todos.new.back') %>
+                  <i class="fa-solid fa-arrow-left-long rtl:rotate-180"></i>
+              </a>
+              <h1 class="font-bold text-lg">
+                <%= t('todos.new.heading') %>
+              </h1>
+            </div>
+
+              <%- include('../partials/layout/errorMessage.ejs', { extraClass: 'w-full' }) %>
+
+            <div class="py-2 px-5 border border-border bg-white mt-3 rounded-lg">
+              <form novalidate method="POST" action="/todos/new">
+
+                <div class="form-field">
+                  <label for="title" class="font-semibold text-[18px]">
+                    <%= t('todos.form.title.label') %>
+                  </label>
+                  <span class="text-[14px] text-text-muted"><%= t('todos.new.titleLength') %></span>
+                  <input id="title" name="title" type="text" class="<%= errors?.title ? 'border-2 border-danger' : 'border-2 border-border' %> focus:border-primary/35 focus:shadow-sm
+      transition-all duration-200" value="<%= old.title || '' %>"
+                    placeholder="<%= t('todos.form.title.placeholder') %>" />
+
+                    <% if (errors?.title) { %>
+              <p class="text-red-500 text-xs mt-1 font-semibold">
+                <%= errors.title.msg %>
+              </p>
+              <% } %>
+                </div>
+
+                <div class="form-field">
+                  <label for="description" class="font-semibold text-[18px]">
+                    <%= t('todos.form.description.label') %>
+                  </label>
+                  <span class="text-[14px] text-text-muted"><%= t('todos.new.description') %></span>
+                  <textarea id="description" name="description" cols="10" rows="4" class="<%= errors?.description ? 'border-2 border-danger' : 'border-2 border-border' %>
+  "
+                    placeholder="<%= t('todos.form.description.placeholder') %>"><%= old.description || '' %></textarea>
+                </div>
+
+                <div class="grid grid-cols-2 gap-1 lg:grid-cols-3 lg:gap-2">
+                  <div class="form-field">
+                    <label for="dueDate" class="font-semibold">
+                      <%= t('todos.form.dueDate.label') %>
+                    </label>
+                    <input id="dueDate" name="dueDate" type="date" class="<%= errors?.dueDate ? 'border-2 border-danger' : 'border-2 border-border' %> focus:border-primary/35 focus:shadow-sm
+      transition-all duration-200" value="<%= old.dueDate || '' %>" />
+
+      <% if (errors?.dueDate) { %>
+              <p class="text-red-500 text-xs mt-1 font-semibold">
+                <%= errors.dueDate.msg%>
+              </p>
+              <% } %>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="priority" class="font-semibold">
+                      <%= t('todos.form.priority.label') %>
+                    </label>
+                    <select id="priority" name="priority" class="<%= errors?.priority ? 'border-2 border-danger' : 'border-2 border-border' %> focus:border-primary/35 focus:shadow-sm
+      transition-all duration-200">
+                      <% ['high', 'medium' , 'low' ].forEach(function (p) { %>
+                        <option value="<%= p %>" <%=old.priority===p ? 'selected' : '' %>>
+                          <%= t('todos.form.priority.' + p) %>
+                        </option>
+                        <% }) %>
+                    </select>
+
+                    <% if (errors?.priority) { %>
+              <p class="text-red-500 text-xs mt-1 font-semibold">
+                <%= errors.priority.msg %>
+              </p>
+              <% } %>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="group" class="font-semibold">
+                      <%= t('todos.form.group.label') %>
+                    </label>
+                    <select id="group" name="group" class="<%= errors?.group ? 'border-2 border-danger' : 'border-2 border-border' %> focus:border-primary/35 focus:shadow-sm
+      transition-all duration-200">
+                      <% ['study', 'work' ].forEach(function (g) { %>
+                        <option value="<%= g %>" <%=old.group===g ? 'selected' : '' %>>
+                          <%= t('todos.form.group.' + g) %>
+                        </option>
+                        <% }) %>
+                    </select>
+
+                    <% if (errors?.group) { %>
+              <p class="text-red-500 text-xs mt-1 font-semibold">
+                <%= errors.group.msg %>
+              </p>
+              <% } %>
+                  </div>
+                </div>
+
+                <div class="mt-2 flex items-center gap-2">
+                  <button type="submit" class="main-btn">
+                    <%= t('todos.form.save') %>
+                  </button>
+                  <a href="/todos"
+                    class="text-sm font-semibold px-8 py-3 my-2 rounded-md text-text-secondary border border-border">
+                    <%= t('todos.form.cancel') %>
+                  </a>
+                </div>
+              </form>
+            </div>
+          </div>
+      </div>
+
+      <%- include('../partials/layout/end.ejs') %>

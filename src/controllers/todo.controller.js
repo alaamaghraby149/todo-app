@@ -8,3 +8,20 @@ exports.getTodos = asyncHandler(async(req, res, next)=>{
 
     res.render('todos/index', { todos })
 })
+
+exports.getNewTodo = (req, res)=>{
+    
+    res.render('todos/new')
+}
+
+exports.postNewTodo = asyncHandler(async(req, res, next)=> {
+    try{
+        const {title, description, dueDate, priority, group} = req.body
+    
+        await Todo.create({title, description, dueDate, priority, group, author: req.user._id})
+    
+        return res.redirect("/todos")
+    }catch(err){
+        
+    }
+})

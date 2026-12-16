@@ -5,7 +5,6 @@ const TodoSchema = new mongoose.Schema(
     title: {
       type: String,
       trim: true,
-      required: [true, "title required"],
     },
     description: {
       type: String,
@@ -21,7 +20,7 @@ const TodoSchema = new mongoose.Schema(
     },
     priority: {
       type: String,
-      enum: ["High", "Medium", "Low"],
+      enum: ["high", "medium", "low"],
       required: [true, "Priority is required"],
     },
     group: {
