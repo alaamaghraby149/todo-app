@@ -36,7 +36,7 @@ exports.postRegisterData = [
         throw new Error("auth.errors.passwordMismatch");
       }
     }),
-  validatorMiddleware,
+  validatorMiddleware(),
 ];
 
 exports.postLoginData = [
@@ -52,7 +52,7 @@ exports.postLoginData = [
     .notEmpty()
     .withMessage("auth.errors.passwordRequired"),
 
-  validatorMiddleware,
+  validatorMiddleware("auth.errors.invalidCredentials"),
 ];
 
 exports.passwordReset = [
@@ -63,7 +63,7 @@ exports.passwordReset = [
     .isEmail()
     .withMessage("auth.errors.emailInvalid"),
 
-    validatorMiddleware,
+    validatorMiddleware(),
 ]
 
 exports.resetPassword = [
@@ -83,5 +83,5 @@ exports.resetPassword = [
       return true;
     }),
 
-  validatorMiddleware,
+  validatorMiddleware(),
 ];
