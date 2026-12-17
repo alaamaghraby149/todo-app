@@ -1,37 +1,47 @@
 <!DOCTYPE html>
 <html lang="<%= lang %>" dir="<%= dir %>">
-  <%- include('../partials/layout/head.ejs', { titleKey: 'todo.title' }) %>
+<%- include('../partials/layout/head.ejs', { titleKey: 'todo.title' }) %>
 
   <body class="bg-background">
-      <%- include('../partials/layout/header.ejs')%>
-    
-      <section class="mt-5">
-      <div class="container mx-auto px-7 md:px-8 lg:px-17">
-    
-        <!-- top -->
-        <div class="flex items-center justify-between mb-2">
-          <div class="flex items-center gap-4">
-            <p class="font-bold text-2xl"><%= t('todo.title') %></p>
-            <span class="text-text-secondary"><%= todos.length %> <%= t('todo.count') %></span>
-          </div>
-          <a href="/todos/new" class="main-btn flex items-center gap-4">
-            <i class="fa-solid fa-plus"></i>
-            <%= t('todo.add') %>
-          </a>
-        </div>
-    <% if (todos.length) { %>
-      <!-- code here -->
-    <% } else { %>
-      <%- include('../partials/ui/empty-state.ejs', {
-      icon: 'fa-regular fa-calendar-check',
-      title: t('todo.empty.title'),
-      description: t('todo.empty.description'),
-      actions: [
-        { label: t('todo.empty.addFirst'), href: '/todos/new', class: 'main-btn' },
-        { label: t('todo.empty.createGroup'), href: '/groups/new', class: 'text-sm font-semibold px-8 py-3 my-2 rounded-md text-text-secondary border border-border' }
-      ]
-    }) %>
-    <% } %>
-    
-    <%- include('../partials/layout/end.ejs')%>
+    <%- include('../partials/layout/header.ejs')%>
 
+      <section class="mt-5">
+        <div class="container mx-auto px-7 md:px-8 lg:px-17">
+
+          <!-- top -->
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-4">
+              <p class="font-bold text-2xl">
+                <%= t('todo.title') %>
+              </p>
+              <span class="text-text-secondary">
+                <%= todos.length %>
+                  <%= t('todo.count') %>
+              </span>
+            </div>
+            <a href="/todos/new" class="main-btn flex items-center gap-4">
+              <i class="fa-solid fa-plus"></i>
+              <%= t('todo.add') %>
+            </a>
+          </div>
+          <% if (todos.length) { %>
+  <% todos.forEach(todo => { %>
+    <%- include('../partials/ui/todo-card.ejs', {todo}) %>
+  <% }) %>
+<% } else { %>
+  <%- include('../partials/ui/empty-state.ejs', { 
+    icon: 'fa-regular fa-calendar-check', 
+    title: t('todo.empty.title'), 
+    description: t('todo.empty.description'), 
+    actions: [ 
+      { label: t('todo.empty.addFirst'), href: '/todos/new', class: 'main-btn' }, 
+      { 
+        label: t('todo.empty.createGroup'), 
+        href: '/groups/new', 
+        class: 'text-sm font-semibold px-8 py-3 my-2 rounded-md text-text-secondary border border-border' 
+      } 
+    ] 
+  }) %>
+<% } %>
+
+<%- include('../partials/layout/end.ejs')%>

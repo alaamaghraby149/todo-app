@@ -113,43 +113,55 @@
     "email": "{email}"
   },
   "todo": {
-  "title": "Todos",
-  "count": "todos",
-  "add": "Add Todo",
-  "empty": {
-    "title": "No todos yet",
-    "description": "Start with your first todo. You can split it into subtasks and put it in a group.",
-    "addFirst": "Add your first todo",
-    "createGroup": "Create a group first"
+    "title": "Todos",
+    "count": "todos",
+    "add": "Add Todo",
+    "empty": {
+      "title": "No todos yet",
+      "description": "Start with your first todo. You can split it into subtasks and put it in a group.",
+      "addFirst": "Add your first todo",
+      "createGroup": "Create a group first"
+    }
+  },
+  "todos": {
+    "new": {
+      "title": "New todo",
+      "titleLength": "Title must be between 3 and 300 characters",
+      "heading": "Add a new todo",
+      "back": "Back to tasks",
+      "description": "Optional"
+    },
+    "form": {
+      "title": { "label": "Title", "placeholder": "Enter the todo title" },
+      "description": {
+        "label": "Description",
+        "placeholder": "Add more details (optional)"
+      },
+      "dueDate": { "label": "Due date" },
+      "priority": {
+        "label": "Priority",
+        "high": "High",
+        "medium": "Medium",
+        "low": "Low"
+      },
+      "group": { "label": "Group", "study": "Study", "work": "Work" },
+      "save": "Save todo",
+      "cancel": "Cancel"
+    },
+    "errors": {
+      "titleRequired": "Title is required",
+      "dueDateRequired": "Due date is required",
+      "dueDateInvalid": "Please enter a valid date",
+      "fixFields": "There is fields need to be valid",
+      "titleShort": "Title is too short",
+      "titleLong": "Title is too long"
+    },
+    "success": {
+      "created": "Todo created successfully"
+    },
+    "todo": {
+      "editBtn": "Edit",
+      "deleteBtn": "Delete"
+    }
   }
-},
-"todos": {
-  "new": {
-    "title": "New todo",
-    "titleLength": "Title must be between 3 and 300 characters",
-    "heading": "Add a new todo",
-    "back": "Back to tasks",
-    "description": "Optional"
-  },
-  "form": {
-    "title": { "label": "Title", "placeholder": "Enter the todo title" },
-    "description": { "label": "Description", "placeholder": "Add more details (optional)" },
-    "dueDate": { "label": "Due date" },
-    "priority": { "label": "Priority", "high": "High", "medium": "Medium", "low": "Low" },
-    "group": { "label": "Group", "study": "Study", "work": "Work" },
-    "save": "Save todo",
-    "cancel": "Cancel"
-  },
-  "errors": {
-    "titleRequired": "Title is required", 
-  "dueDateRequired": "Due date is required",
-  "dueDateInvalid": "Please enter a valid date",
-  "fixFields": "There is fields need to be valid",
-  "titleShort": "Title is too short",
-  "titleLong": "Title is too long"
-},
-"success": {
-  "created": "Todo created successfully"
-}
-}
 }

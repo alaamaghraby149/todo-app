@@ -92,63 +92,71 @@
     }
   },
   "404": {
-  "title": "غير متوفرة",
-  "heading": "404",
-  "subtitle": "الصفحة غير متوفرة",
-  "desc": "الرابط خطأ أو أن المهمة ليست خاصة بك",
-  "submit": "الرجوع للمهام"
-},
-"nav": {
-  "tasks": "المهام",
-  "groups": "المجموعات",
-  "profile": "الملف الشخصي",
-  "hi": "أهلاً، {name}",
-  "logout": "تسجيل الخروج",
-  "menu": "القائمة",
-  "close": "إغلاق",
-  "language": "اللغة",
-  "english": "English",
-  "arabic": "العربية",
-  "username": "{name}",
-  "email": "{email}"
-},
-"todo": {
-  "title": "المهام",
-  "count": "مهام",
-  "add": "إضافة مهمة",
-  "empty": {
-    "title": "لا توجد مهام بعد",
-    "description": "ابدأ بأول مهمة لك. يمكنك تقسيمها إلى مهام فرعية ووضعها في مجموعة.",
-    "addFirst": "أضف أول مهمة",
-    "createGroup": "أنشئ مجموعة أولاً"
+    "title": "غير متوفرة",
+    "heading": "404",
+    "subtitle": "الصفحة غير متوفرة",
+    "desc": "الرابط خطأ أو أن المهمة ليست خاصة بك",
+    "submit": "الرجوع للمهام"
+  },
+  "nav": {
+    "tasks": "المهام",
+    "groups": "المجموعات",
+    "profile": "الملف الشخصي",
+    "hi": "أهلاً، {name}",
+    "logout": "تسجيل الخروج",
+    "menu": "القائمة",
+    "close": "إغلاق",
+    "language": "اللغة",
+    "english": "English",
+    "arabic": "العربية",
+    "username": "{name}",
+    "email": "{email}"
+  },
+  "todo": {
+    "title": "المهام",
+    "count": "مهام",
+    "add": "إضافة مهمة",
+    "empty": {
+      "title": "لا توجد مهام بعد",
+      "description": "ابدأ بأول مهمة لك. يمكنك تقسيمها إلى مهام فرعية ووضعها في مجموعة.",
+      "addFirst": "أضف أول مهمة",
+      "createGroup": "أنشئ مجموعة أولاً"
+    }
+  },
+  "todos": {
+    "new": {
+      "title": "مهمة جديدة",
+      "titleLength": "يجب أن يكون العنوان بين 3 و300 حرف",
+      "heading": "إضافة مهمة جديدة",
+      "back": "العودة إلى المهام",
+      "description": "اختياري"
+    },
+    "form": {
+      "title": { "label": "العنوان", "placeholder": "أدخل عنوان المهمة" },
+      "description": {
+        "label": "الوصف",
+        "placeholder": "أضف المزيد من التفاصيل (اختياري)"
+      },
+      "dueDate": { "label": "تاريخ التسليم" },
+      "priority": {
+        "label": "الأولوية",
+        "high": "عالية",
+        "medium": "متوسطة",
+        "low": "منخفضة"
+      },
+      "group": { "label": "المجموعة", "study": "الدراسة", "work": "العمل" },
+      "save": "حفظ المهمة",
+      "cancel": "إلغاء"
+    },
+    "errors": {
+      "titleRequired": "العنوان مطلوب",
+      "dueDateRequired": "تاريخ الاستحقاق مطلوب",
+      "dueDateInvalid": "من فضلك أدخل تاريخًا صحيحًا",
+      "priorityInvalid": "من فضلك اختر أولوية صحيحة",
+      "fixFields": "هناك حقول يجب أن تكون صالحة"
+    },
+    "success": {
+      "created": "تمت إضافة المهمة بنجاح"
+    }
   }
-},
-"todos": {
-  "new": {
-    "title": "مهمة جديدة",
-    "titleLength": "يجب أن يكون العنوان بين 3 و300 حرف",
-    "heading": "إضافة مهمة جديدة",
-    "back": "العودة إلى المهام",
-    "description": "اختياري"
-  },
-  "form": {
-    "title": { "label": "العنوان", "placeholder": "أدخل عنوان المهمة" },
-    "description": { "label": "الوصف", "placeholder": "أضف المزيد من التفاصيل (اختياري)" },
-    "dueDate": { "label": "تاريخ التسليم" },
-    "priority": { "label": "الأولوية", "high": "عالية", "medium": "متوسطة", "low": "منخفضة" },
-    "group": { "label": "المجموعة", "study": "الدراسة", "work": "العمل" },
-    "save": "حفظ المهمة",
-    "cancel": "إلغاء"
-  },
-  "errors": {
-    "titleRequired": "العنوان مطلوب",
-  "dueDateRequired": "تاريخ الاستحقاق مطلوب",
-  "dueDateInvalid": "من فضلك أدخل تاريخًا صحيحًا",
-  "priorityInvalid": "من فضلك اختر أولوية صحيحة",
-  "fixFields": "هناك حقول يجب أن تكون صالحة"
-},
-"success": {
-  "created": "تمت إضافة المهمة بنجاح"
-}
-}
 }

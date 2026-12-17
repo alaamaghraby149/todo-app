@@ -13,4 +13,9 @@
       focus:outline-none focus:border-primary/35 focus:shadow-sm
       transition-all duration-200;
   }
+
+  input[type="checkbox"] {
+  accent-color: #2557D6; 
+  @apply w-3.5 h-3.5 lg:h-4.5 lg:w-4.5 cursor-pointer
+}
 }
