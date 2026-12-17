@@ -19,7 +19,7 @@
                   <%= t('todo.count') %>
               </span>
             </div>
-            <a href="/todos/new" class="main-btn flex items-center gap-4">
+            <a href="/todos/create" class="main-btn flex items-center gap-4">
               <i class="fa-solid fa-plus"></i>
               <%= t('todo.add') %>
             </a>
@@ -34,10 +34,10 @@
     title: t('todo.empty.title'), 
     description: t('todo.empty.description'), 
     actions: [ 
-      { label: t('todo.empty.addFirst'), href: '/todos/new', class: 'main-btn' }, 
+      { label: t('todo.empty.addFirst'), href: '/todos/create', class: 'main-btn' }, 
       { 
         label: t('todo.empty.createGroup'), 
-        href: '/groups/new', 
+        href: '/groups/create', 
         class: 'text-sm font-semibold px-8 py-3 my-2 rounded-md text-text-secondary border border-border' 
       } 
     ] 

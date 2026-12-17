@@ -8,6 +8,6 @@ const router = express.Router();
 
 router.use("/", authRoutes);
 router.use("/", languageRoutes);
-router.use("/", todoRoutes);
+router.use("/todos", todoRoutes);
 
 module.exports = router;

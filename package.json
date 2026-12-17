@@ -10,7 +10,8 @@
     "build:css": "tailwindcss -i ./src/styles/main.css -o ./src/public/css/app.css --minify",
     "watch:css": "tailwindcss -i ./src/styles/main.css -o ./src/public/css/app.css --watch",
     "dev": "concurrently \"npm:watch:css\" \"nodemon server.js\"",
-    "start": "npm run build:css && node server.js"
+    "start": "npm run build:css && node server.js",
+    "routes": "node scripts/list-routes.js"
   },
   "dependencies": {
     "@tailwindcss/cli": "^4.3.5",
