@@ -60,7 +60,8 @@
       "passwordShort": "يجب ألا تقل كلمة المرور عن 8 أحرف",
       "confirmRequired": "يرجى تأكيد كلمة المرور",
       "passwordMismatch": "كلمتا المرور غير متطابقتين",
-      "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة"
+      "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+      "loginRequired": "يرجى تسجيل الدخول أولاً"
     },
     "forgotPassword": {
       "title": "استعادة كلمة المرور",
@@ -91,25 +92,29 @@
       "submit": "اطلب لينك جديد"
     }
   },
-  "404": {
-  "title": "غير متوفرة",
-  "heading": "404",
-  "subtitle": "الصفحة غير متوفرة",
-  "desc": "الرابط خطأ أو أن المهمة ليست خاصة بك",
-  "submit": "الرجوع للمهام"
-},
-"nav": {
-  "tasks": "المهام",
-  "groups": "المجموعات",
-  "profile": "الملف الشخصي",
-  "hi": "أهلاً، {name}",
-  "logout": "تسجيل الخروج",
-  "menu": "القائمة",
-  "close": "إغلاق",
-  "language": "اللغة",
-  "english": "English",
-  "arabic": "العربية",
-  "username": "{name}",
-  "email": "{email}"
-}
+  "nav": {
+    "tasks": "المهام",
+    "groups": "المجموعات",
+    "profile": "الملف الشخصي",
+    "hi": "أهلاً، {name}",
+    "logout": "تسجيل الخروج",
+    "menu": "القائمة",
+    "close": "إغلاق",
+    "language": "اللغة",
+    "english": "English",
+    "arabic": "العربية",
+    "username": "{name}",
+    "email": "{email}"
+  },
+  "errors": {
+    "title": "خطأ",
+    "badRequest": "البيانات غير صحيحة",
+    "unauthorized": "يرجى تسجيل الدخول أولاً",
+    "forbidden": "غير مسموح لك بهذا الإجراء",
+    "notFound": "الصفحة غير متوفرة",
+    "conflict": "هذه القيمة موجودة مسبقاً",
+    "validation": "يرجى تصحيح الحقول المحددة",
+    "internal": "حدث خطأ ما، حاول مرة أخرى لاحقاً",
+    "backHome": "الرجوع للرئيسية"
+  }
 }

@@ -1,5 +1,5 @@
 const User = require("../models/user.model");
-const AppError = require("../utils/appError");
+const AppError = require("../utils/app-error");
 const bcrypt = require("bcrypt");
 const { randomBytes, createHash } = require("crypto");
 const { sendMail } = require("./mail.service");
@@ -8,7 +8,7 @@ class AuthService {
   async registerUser(email, password, name) {
     const isExists = await User.findOne({ email });
     if (isExists) {
-      throw new AppError("Email already exists", 409, "EMAIL_EXISTS");
+      throw AppError.validation({ email: "auth.errors.emailExists" });
     }
 
     const user = await User.create({ email, password, name });
@@ -20,11 +20,7 @@ class AuthService {
 
     const isMatch = user && (await bcrypt.compare(password, user.password));
     if (!isMatch) {
-      throw new AppError(
-        "Invalid email or password",
-        401,
-        "INVALID_CREDENTIALS",
-      );
+      throw AppError.validation({}, "auth.errors.invalidCredentials");
     }
 
     return { id: user.id, email: user.email };
@@ -65,14 +61,13 @@ class AuthService {
       passwordResetExpires: { $gt: Date.now() },
     });
 
-    if (!user) {
-      throw new AppError('Invalid or expired token', 400, 'INVALID_OR_EXPIRED_TOKEN')
-    }
+    if (!user) return false;
 
     user.password = newPassword;
     user.passwordResetToken = undefined;
     user.passwordResetExpires = undefined;
     await user.save();
+    return true;
   }
 
   async verifyResetToken(token) {
