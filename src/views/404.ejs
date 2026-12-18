@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<%- include('./includes/head.ejs', { titleKey: '404.title' }) %>
+  <body>
+     <%- include('./includes/authNavbar.ejs') %>
+
+      <div class="bg-background min-h-screen py-4 lg:py-8">
+  <div class="flex flex-col py-2 w-full items-center justify-center gap-4 mt-5 text-center">
+
+    <p class="font-extrabold text-7xl lg:text-8xl text-primary leading-none">
+      <%= t('404.heading') %>
+    </p>
+
+    <p class="font-bold text-2xl lg:text-3xl text-text">
+      <%= t('404.subtitle') %>
+    </p>
+
+    <p class="text-base lg:text-lg text-text-secondary">
+      <%= t('404.desc') %>
+    </p>
+
+    <a
+      href="/login"
+      class="bg-primary text-white hover:bg-primary-hover font-semibold text-base px-8 py-3 my-2 rounded-md transition-colors duration-200"
+    >
+      <%= t('404.submit') %>
+    </a>
+  </div>
+</div>
+
+<%- include('./includes/end.ejs') %>
