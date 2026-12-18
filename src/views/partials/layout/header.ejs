@@ -22,6 +22,10 @@
 
     <!-- Desktop right side -->
     <div class="hidden lg:flex items-center gap-2">
+
+      <!-- Language Dropdown menu -->
+      <%- include('../ui/language-dropdown') %>
+
       <% if (currentUser) { %>
         <p class="text-text-secondary px-4">
           <%= t('nav.hi', { name: currentUser.name }) %>

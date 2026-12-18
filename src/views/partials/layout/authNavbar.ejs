@@ -65,6 +65,9 @@
 
     <div class="auth hidden lg:flex items-center gap-2">
 
+      <!-- Language Dropdown menu -->
+      <%- include('../ui/language-dropdown') %>
+
       <a href="/login"
         class="whitespace-nowrap hover:bg-primary-soft  text-secondary text-sm font-semibold px-8 py-3 my-2 rounded-md transition-colors duration-200">
         <%= t('auth.register.loginBtn') %>
