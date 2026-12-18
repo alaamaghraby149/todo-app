@@ -1,5 +1,5 @@
 const { body } = require("express-validator");
-const validatorMiddleware = require("../../middlewares/validation.middleware");
+const validateRequest = require("../../middlewares/validate.middleware");
 
 exports.postTodoData = [
   body("title")
@@ -41,5 +41,5 @@ exports.postTodoData = [
     .notEmpty()
     .withMessage("todos.errors.groupRequired"),
 
-  validatorMiddleware("todos.errors.fixFields"),
+  validateRequest,
 ];

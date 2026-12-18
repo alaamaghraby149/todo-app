@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="<%= lang %>" dir="<%= dir %>">
-<%- include('../includes/head', { titleKey: 'errors.title' }) %>
+<%- include('../partials/layout/head', { titleKey: 'errors.title' }) %>
 
 <body>
   <% if (currentUser) { %>
-    <%- include('../includes/header') %>
+    <%- include('../partials/layout/header') %>
   <% } else { %>
-    <%- include('../includes/authNavbar') %>
+    <%- include('../partials/layout/authNavbar') %>
   <% } %>
 
   <div class="bg-background min-h-screen py-4 lg:py-8">
@@ -26,4 +26,4 @@
     </div>
   </div>
 
-<%- include('../includes/end') %>
+<%- include('../partials/layout/end') %>

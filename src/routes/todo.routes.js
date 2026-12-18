@@ -1,10 +1,10 @@
 const express = require("express");
-const { isAuth } = require("../middlewares/auth.middleware");
+const requireAuth = require("../middlewares/require-auth.middleware");
 const { postTodoData } = require("../utils/validators/todoValidator");
 const todoController = require("../controllers/todo.controller");
 const router = express.Router();
 
-router.use(isAuth);
+router.use(requireAuth);
 
 router
   .route("/")

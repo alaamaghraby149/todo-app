@@ -31,11 +31,7 @@
       transition-all duration-200" value="<%= old.title || '' %>"
                     placeholder="<%= t('todos.form.title.placeholder') %>" />
 
-                    <% if (errors?.title) { %>
-              <p class="text-red-500 text-xs mt-1 font-semibold">
-                <%= errors.title.msg %>
-              </p>
-              <% } %>
+                    <%- include('../partials/ui/field-error', { field: 'title' }) %>
                 </div>
 
                 <div class="form-field">
@@ -56,11 +52,7 @@
                     <input id="dueDate" name="dueDate" type="date" class="<%= errors?.dueDate ? 'border-2 border-danger' : 'border-2 border-border' %> focus:border-primary/35 focus:shadow-sm
       transition-all duration-200" value="<%= old.dueDate || '' %>" />
 
-      <% if (errors?.dueDate) { %>
-              <p class="text-red-500 text-xs mt-1 font-semibold">
-                <%= errors.dueDate.msg%>
-              </p>
-              <% } %>
+      <%- include('../partials/ui/field-error', { field: 'dueDate' }) %>
                   </div>
 
                   <div class="form-field">
@@ -76,11 +68,7 @@
                         <% }) %>
                     </select>
 
-                    <% if (errors?.priority) { %>
-              <p class="text-red-500 text-xs mt-1 font-semibold">
-                <%= errors.priority.msg %>
-              </p>
-              <% } %>
+                    <%- include('../partials/ui/field-error', { field: 'priority' }) %>
                   </div>
 
                   <div class="form-field">
@@ -96,11 +84,7 @@
                         <% }) %>
                     </select>
 
-                    <% if (errors?.group) { %>
-              <p class="text-red-500 text-xs mt-1 font-semibold">
-                <%= errors.group.msg %>
-              </p>
-              <% } %>
+                    <%- include('../partials/ui/field-error', { field: 'group' }) %>
                   </div>
                 </div>
 

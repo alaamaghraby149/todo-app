@@ -1,8 +1,8 @@
-<% if (errors?.general) { %>
+<% if (formMessage) { %>
   <div class="error-message my-3 mx-auto mb-3 <%= locals.extraClass || 'w-75' %>">
     <div class="flex items-start gap-3">
       <i class="fa-solid fa-circle-exclamation mt-1"></i>
-      <p><%= errors.general.msg %></p>
+      <p><%= t(formMessage) %></p>
     </div>
   </div>
 <% } %>
