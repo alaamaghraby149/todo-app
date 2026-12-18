@@ -6,6 +6,8 @@ const todoRoutes = require("./todo.routes");
 
 const router = express.Router();
 
+router.get("/", (req, res) => res.redirect(req.user ? "/todos" : "/login"));
+
 router.use("/", authRoutes);
 router.use("/", languageRoutes);
 router.use("/todos", todoRoutes);

@@ -3,10 +3,11 @@ const app = express();
 const path = require("path");
 const methodOverride = require('method-override')
 const flash = require("connect-flash");
-const session = require("../src/config/session");
+const session = require("./config/session");
 const languageMiddleware = require("./middlewares/language.middleware");
-const setLocalsMiddleware = require("./middlewares/setLocals.middleware");
-const errorMiddleware = require("./middlewares/globalErrors.middleware");
+const loadCurrentUser = require("./middlewares/current-user.middleware");
+const viewLocals = require("./middlewares/view-locals.middleware");
+const { notFound, errorHandler } = require("./middlewares/error.middleware");
 const routes = require("./routes/index");
 
 // Views
@@ -28,8 +29,11 @@ app.use(flash());
 // Language
 app.use(languageMiddleware);
 
-// Shared Vars (SetLocals)
-app.use(setLocalsMiddleware);
+// Current User
+app.use(loadCurrentUser);
+
+// Shared View Variables
+app.use(viewLocals);
 
 // Method override
 app.use(methodOverride('_method'));
@@ -37,7 +41,8 @@ app.use(methodOverride('_method'));
 // Routes
 app.use(routes);
 
-// Error Handler
-app.use(errorMiddleware);
+// Errors
+app.use(notFound);
+app.use(errorHandler);
 
 module.exports = app;

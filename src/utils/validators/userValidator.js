@@ -1,5 +1,5 @@
 const { body } = require("express-validator");
-const validatorMiddleware = require("../../middlewares/validation.middleware");
+const validateRequest = require("../../middlewares/validate.middleware");
 
 exports.postRegisterData = [
   body("name")
@@ -36,7 +36,7 @@ exports.postRegisterData = [
         throw new Error("auth.errors.passwordMismatch");
       }
     }),
-  validatorMiddleware(),
+  validateRequest,
 ];
 
 exports.postLoginData = [
@@ -52,7 +52,7 @@ exports.postLoginData = [
     .notEmpty()
     .withMessage("auth.errors.passwordRequired"),
 
-  validatorMiddleware("auth.errors.invalidCredentials"),
+  validateRequest,
 ];
 
 exports.passwordReset = [
@@ -63,7 +63,7 @@ exports.passwordReset = [
     .isEmail()
     .withMessage("auth.errors.emailInvalid"),
 
-    validatorMiddleware(),
+    validateRequest,
 ]
 
 exports.resetPassword = [
@@ -83,5 +83,5 @@ exports.resetPassword = [
       return true;
     }),
 
-  validatorMiddleware(),
+  validateRequest,
 ];

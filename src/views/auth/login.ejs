@@ -30,9 +30,7 @@
             <input class="<%= errors?.email? 'border-2 border-danger': 'border-2 border-border' %>" id="email"
               name="email" type="email" value="<%= old.email || '' %>"
               placeholder="<%= t('auth.register.email.placeholder') %>" />
-              <p class="text-red-500 text-xs mt-1 font-semibold">
-
-              </p>
+              <%- include('../partials/ui/field-error', { field: 'email' }) %>
           </div>
 
           <div class="form-field">
@@ -41,9 +39,7 @@
             </label>
             <input class="<%= errors?.password? 'border-2 border-danger': 'border-2 border-border' %>" id="password"
               name="password" type="password" placeholder="<%= t('auth.login.password.placeholder') %>" />
-              <p class="text-red-500 text-xs mt-1 font-semibold">
-
-              </p>
+              <%- include('../partials/ui/field-error', { field: 'password' }) %>
 
               <a href="/forgotPassword" class="text-[12px] underline mt-1 text-primary"><%= t('auth.login.forgotPassword') %></a>
           </div>

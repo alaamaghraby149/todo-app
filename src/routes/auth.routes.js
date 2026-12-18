@@ -1,34 +1,26 @@
 const express = require("express");
 
 const authController = require("../controllers/auth.controller");
-const { isGuest, isAuth } = require("../middlewares/auth.middleware");
+const guestOnly = require("../middlewares/guest-only.middleware");
 const userValidator = require("../utils/validators/userValidator");
 const router = express.Router();
 
 router
   .route("/register")
-  .get(isGuest, authController.showRegisterPage)
-  .post(
-    isGuest,
-    userValidator.postRegisterData,
-    authController.postRegisterPage,
-  );
+  .get(guestOnly, authController.showRegisterPage)
+  .post(guestOnly, userValidator.postRegisterData, authController.postRegisterPage);
 
 router
   .route("/login")
-  .get(isGuest, authController.showLoginPage)
-  .post(isGuest, userValidator.postLoginData, authController.postLoginPage);
+  .get(guestOnly, authController.showLoginPage)
+  .post(guestOnly, userValidator.postLoginData, authController.postLoginPage);
 
 router
   .route("/forgotpassword")
-  .get(isGuest, authController.showForgotPasswordPage)
-  .post(
-    isGuest,
-    userValidator.passwordReset,
-    authController.postRequestPasswordReset,
-  );
+  .get(guestOnly, authController.showForgotPasswordPage)
+  .post(guestOnly, userValidator.passwordReset, authController.postRequestPasswordReset);
 
-router.route("/checkemail").get(isGuest, authController.showCheckEmailPage);
+router.get("/checkemail", guestOnly, authController.showCheckEmailPage);
 
 router
   .route("/resetpassword/:token")
