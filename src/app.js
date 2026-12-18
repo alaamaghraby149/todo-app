@@ -1,6 +1,7 @@
 const express = require("express");
 const app = express();
 const path = require("path");
+const methodOverride = require('method-override')
 const flash = require("connect-flash");
 const session = require("../src/config/session");
 const languageMiddleware = require("./middlewares/language.middleware");
@@ -29,6 +30,8 @@ app.use(languageMiddleware);
 
 // Shared Vars (SetLocals)
 app.use(setLocalsMiddleware);
+
+app.use(methodOverride('_method'));
 
 // Routes
 app.use(routes);

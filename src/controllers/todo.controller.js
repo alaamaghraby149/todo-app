@@ -36,12 +36,28 @@ const store = asyncHandler(async (req, res, next) => {
 });
 
 // Show Edit Page Of Todo
-const edit = (req, res) => {
-  res.render("todos/edit");
-};
+const edit = asyncHandler(async (req, res) => {
+  const todoId = req.params.id;
+  const userId = req.user._id
+  const todo = await TodoService.getTodo(todoId, userId);
+  if(!todo){
+    return false
+  }
+  res.render("todos/edit", { todo, old: {
+      ...todo.toObject(),
+      dueDate: todo.dueDate ? todo.dueDate.toISOString().split('T')[0] : ''
+    }, });
+});
 
-// Update Todo
-const update = (req, res) => {};
+// Update todo
+const update = asyncHandler(async(req, res) => {
+  const todoId = req.params.id
+  const userId = req.user._id
+  const { title, description, dueDate, priority, group} = req.body;
+
+  await TodoService.updateTodo(todoId, userId, { title, description, dueDate, priority, group })
+  return res.redirect("/todos");
+});
 
 // Delete Todo
 const destroy = (req, res) => {};
