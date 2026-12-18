@@ -15,14 +15,6 @@ const handleDuplicateKeyError = (err) => {
   return new AppError(`Duplicate value: This field already exists.`, 409);
 };
 
-const handleJsonWebTokenError = (err) => {
-  return new AppError(`Invalid token. Please log in again.`, 401);
-};
-
-const handleTokenExpiredError = (err) => {
-  return new AppError(`Your token has expired. Please log in again.`, 401);
-};
-
 const handleSyntaxError = (err) => {
   return new AppError(`Invalid JSON format in request body.`, 400);
 };
@@ -64,14 +56,13 @@ const globalError = (err, req, res, next) => {
   err.status = err.status || "error";
 
   if (process.env.NODE_ENV === "development") {
-    sendErrorForDev(err, res);
-  } else {
-    sendErrorForProduction(err, res);
+    return sendErrorForDev(err, res);
   }
+  return sendErrorForProduction(err, res);
 };
 
 const sendErrorForDev = (err, res) => {
-  return res.status(err.statusCode).render("error", {
+  return res.status(err.statusCode).json({
     status: err.status,
     error: err,
     message: err.message,
