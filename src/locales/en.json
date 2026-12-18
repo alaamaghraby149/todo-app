@@ -118,6 +118,11 @@
     }
   },
   "todos": {
+    "delete": {
+      "title": "Delete todo “{name}”?",
+      "message": "This todo and its subtasks will be deleted permanently. This can't be undone.",
+      "confirm": "Delete todo"
+    },
     "new": {
       "title": "New todo",
       "editHeading": "Edit todo",
@@ -169,5 +174,8 @@
     "validation": "Please fix the highlighted fields",
     "internal": "Something went wrong, please try again later",
     "backHome": "Back to home"
+  },
+  "deleteDialog": {
+    "cancel": "Cancel"
   }
 }

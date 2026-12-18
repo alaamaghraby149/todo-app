@@ -63,7 +63,7 @@ const update = async (req, res) => {
 // Delete Todo
 const destroy = async (req, res) => {
   await TodoService.deleteTodo(req.params.id, req.user._id);
-  res.redirect("todos");
+  res.redirect("/todos");
 };
 
 module.exports = {

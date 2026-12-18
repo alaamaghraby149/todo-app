@@ -1,0 +1,25 @@
+<dialog id="deleteDialog" aria-labelledby="deleteDialogTitle"
+  class="m-auto w-[calc(100%-2.5rem)] max-w-[460px] rounded-2xl bg-surface p-0 text-text shadow-dialog backdrop:bg-overlay">
+  <form method="POST" class="flex flex-col gap-3 p-[22px] sm:gap-3.5 sm:p-7">
+    <span class="flex h-12 w-12 items-center justify-center rounded-full bg-danger-soft text-danger-strong">
+      <i class="fa-regular fa-trash-can text-[20px]"></i>
+    </span>
+
+    <h2 id="deleteDialogTitle" class="text-[19px] font-bold wrap-break-word sm:text-xl"></h2>
+
+    <p class="text-[15px] leading-[1.8] text-text-secondary">
+      <%= message %>
+    </p>
+
+    <div class="mt-1.5 flex gap-2.5 sm:mt-2 sm:justify-end">
+      <button type="button" data-dialog-close
+        class="h-[46px] flex-1 cursor-pointer rounded-xl border border-border-strong bg-surface px-5 text-base sm:h-11 sm:flex-none sm:rounded-lg sm:text-[15px]">
+        <%= t('deleteDialog.cancel') %>
+      </button>
+      <button type="submit"
+        class="h-[46px] flex-1 cursor-pointer rounded-xl bg-danger-strong px-5 text-base font-semibold text-white transition-colors duration-200 hover:bg-danger sm:h-11 sm:flex-none sm:rounded-lg sm:text-[15px]">
+        <%= confirmLabel %>
+      </button>
+    </div>
+  </form>
+</dialog>

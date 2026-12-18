@@ -53,7 +53,8 @@
                             class="text-sm font-semibold px-4 py-1 rounded-md text-text-secondary border border-border">
                             <%= t('todos.todo.editBtn') %>
                         </a>
-                        <button type="submit" id="delete-todo-<%= todo._id %>"
+                        <button type="button" data-delete-url="/todos/<%= todo._id %>?_method=DELETE"
+                            data-delete-title="<%- t('todos.delete.title', { name: '\u2068' + todo.title + '\u2069' }) %>"
                             class="text-sm cursor-pointer font-semibold px-4 py-1 rounded-md text-danger border border-danger">
                             <%= t('todos.todo.deleteBtn') %>
                         </button>

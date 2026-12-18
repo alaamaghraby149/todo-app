@@ -44,4 +44,10 @@
   }) %>
 <% } %>
 
+<%- include('../partials/ui/delete-dialog', {
+  message: t('todos.delete.message'),
+  confirmLabel: t('todos.delete.confirm')
+}) %>
+<script src="/js/delete-dialog.js"></script>
+
 <%- include('../partials/layout/end.ejs')%>
