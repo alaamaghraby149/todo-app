@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>" dir="<%= dir %>">
+  <%- include('../includes/head', { titleKey: 'auth.changePassword.title' }) %>
+  <body>
+    <%- include('../includes/authNavbar.ejs') %>
+
+    <div class="bg-background min-h-screen py-4 lg:py-8 ">
+      <!-- <div class="title lg:mb-5 mb-7 text-center">
+        <h1
+          class="text-3xl lg:text-4xl font-bold tracking-[0.04em] leading-tight"
+        >
+          <%= t('auth.changePassword.heading') %>
+        </h1>
+        <p class="text-sm text-gray-500 mt-2">
+          <%= t('auth.changePassword.subtitle') %>
+        </p>
+      </div> -->
+
+      <div class="flex flex-col py-2 w-full items-center justify-center gap-4 px-4 text-center">
+  <div
+    class="bg-primary-hover/15 rounded-full w-12 h-12 flex items-center justify-center shrink-0"
+  >
+    <i class="fa-regular fa-envelope text-[16px] before:text-primary"></i>
+  </div>
+
+  <h1 class="font-bold text-2xl"><%= t('auth.checkEmail.heading') %></h1>
+
+  <p class="text-base text-text max-w-md leading-relaxed wrap-break-word">
+    <%- t('auth.checkEmail.subtitle', { email }) %>
+  </p>
+
+  <small class="text-sm text-text/70 max-w-md"><%= t('auth.checkEmail.desc') %></small>
+
+  <a
+    href="/login"
+    class="border border-border-dashed text-text font-semibold text-base px-8 py-3 mt-2 rounded-md transition-colors duration-200"
+  >
+    <%= t('auth.checkEmail.submit') %>
+  </a>
+</div>
+
+    </div>
+
+<%- include('../includes/end.ejs') %>

@@ -6,6 +6,7 @@ const {
   LOCALES_DIR,
   SUPPORTED_LANGUAGES,
   DEFAULT_LANGUAGE,
+  RTL_LANGUAGES
 } = require("../config/language");
 const { escapeHtml } = require("../utils/escapeHtml");
 
@@ -38,6 +39,11 @@ function isSupported(lang) {
   return SUPPORTED_LANGUAGES.includes(lang);
 }
 
+function getDirection(lang){
+  if (RTL_LANGUAGES.includes(lang)) return 'rtl'
+  return 'ltr'
+}
+
 function interpolate(text, params) {
   const result = text.replace(/\{(\w+)\}/g, (match, placeholder) => {
     if (Object.hasOwn(params, placeholder)) {
@@ -63,5 +69,6 @@ function translate(lang, key, params = {}) {
 
 module.exports = {
   translate,
-  isSupported
+  isSupported,
+  getDirection
 };

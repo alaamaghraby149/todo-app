@@ -6,8 +6,8 @@ const session = require("../src/config/session");
 const languageMiddleware = require("./middlewares/language.middleware");
 const setLocalsMiddleware = require("./middlewares/setLocals.middleware");
 const errorMiddleware = require("./middlewares/globalErrors.middleware");
-const authRoutes = require("./routes");
-const AppError = require("./utils/appError");
+const routes = require("./routes/index");
+
 // Views
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
@@ -25,18 +25,13 @@ app.use(session);
 app.use(flash());
 
 // Language
-app.use(languageMiddleware)
+app.use(languageMiddleware);
 
 // Shared Vars (SetLocals)
 app.use(setLocalsMiddleware);
 
 // Routes
-app.use(authRoutes);
-
-// Unhandled routes
-app.use((req, res, next) => {
-  next(new AppError(`Can't find ${req.originalUrl}`, 404));
-});
+app.use(routes);
 
 // Error Handler
 app.use(errorMiddleware);

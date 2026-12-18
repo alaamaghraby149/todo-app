@@ -7,6 +7,7 @@ const LOCALES_DIR = path.join(__dirname, "..", "locales");
 
 const DEFAULT_LANGUAGE = 'en'
 const LANGUAGE_COOKIE  = 'lang'
+const RTL_LANGUAGES = ['ar']
 // ['ar.json', 'en.json'] → ['ar', 'en']
 const SUPPORTED_LANGUAGES = fs
   .readdirSync(LOCALES_DIR)
@@ -17,5 +18,6 @@ module.exports = {
   LOCALES_DIR,
   SUPPORTED_LANGUAGES,
   DEFAULT_LANGUAGE,
-  LANGUAGE_COOKIE
+  LANGUAGE_COOKIE,
+  RTL_LANGUAGES
 };

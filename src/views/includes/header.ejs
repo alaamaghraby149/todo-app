@@ -1,0 +1,128 @@
+<header class="relative  border-b-2 border-border-subtle my-2">
+  <div class="container mx-auto px-5 md:px-8 lg:px-10 py-3 flex items-center justify-between">
+
+    <!-- Logo + desktop links -->
+    <div class="flex items-center gap-5">
+      <a href="/" class="font-bold text-xl">
+        Todo App
+      </a>
+
+      <ul class="hidden lg:flex items-center gap-2">
+        <li><a href="/tasks" class="nav-link active">
+            <%= t('nav.tasks') %>
+          </a></li>
+        <li><a href="/groups" class="nav-link">
+            <%= t('nav.groups') %>
+          </a></li>
+        <li><a href="/profile" class="nav-link">
+            <%= t('nav.profile') %>
+          </a></li>
+      </ul>
+    </div>
+
+    <!-- Desktop right side -->
+    <div class="hidden lg:flex items-center gap-2">
+      <% if (currentUser) { %>
+        <p class="text-text-secondary px-4">
+          <%= t('nav.hi', { name: currentUser.username }) %>
+        </p>
+        <% } %>
+          <form action="/logout" method="POST">
+            <button type="submit"
+              class="whitespace-nowrap border border-border px-6 py-2 rounded-md cursor-pointer hover:bg-danger hover:text-white hover-effect">
+              <%= t('nav.logout') %>
+            </button>
+          </form>
+    </div>
+
+    <!-- Burger (mobile/tablet) -->
+    <button id="burgerIcon" type="button" onclick="openMenu()" aria-label="<%= t('nav.menu') %>"
+      class="lg:hidden text-xl cursor-pointer">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+
+  <!-- Overlay -->
+  <div id="menuOverlay" onclick="closeMenu()"
+    class="fixed inset-0 z-40 bg-black/40 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden">
+  </div>
+
+  <!-- Mobile menu -->
+  <aside id="mobileMenu" class="fixed top-0 inset-s-0 z-50 h-full w-72 max-w-[85vw] bg-surface shadow flex flex-col
+           transition-transform duration-300 ease-in-out
+           -translate-x-full rtl:translate-x-full lg:hidden">
+
+    <!-- Top: title + close -->
+    <div class="flex items-center justify-between px-4 py-3 border-b-2 border-border-subtle">
+      <p class="font-bold text-sm">
+        <%= t('nav.menu') %>
+      </p>
+      <button type="button" onclick="closeMenu()" aria-label="<%= t('nav.close') %>" class="cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="flex gap-4 items-center px-4 py-3 border-b border-border">
+      <p class="flex items-center justify-center w-10 h-10 rounded-full bg-primary/20 text-primary font-bold">
+        <%= currentUser.username.charAt(0).toUpperCase() %>
+      </p>
+      <div class="flex flex-col">
+        <div class="username font-bold text-[18px]">
+          <%= currentUser.username %>
+        </div>
+        <div class="email text-[14px] text-text-secondary">
+          <%= currentUser.email %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Links (takes the free space) -->
+    <nav class="flex-1 overflow-y-auto px-3 py-3">
+      <ul class="flex flex-col gap-1">
+        <li><a href="/tasks" class="nav-link active block">
+            <i class="fa-solid fa-list-check"></i>
+            <%= t('nav.tasks') %>
+          </a></li>
+        <li><a href="/groups" class="nav-link block">
+            <i class="fa-regular fa-folder"></i>
+            <%= t('nav.groups') %>
+          </a></li>
+        <li><a href="/profile" class="nav-link block">
+            <i class="fa-regular fa-user"></i>
+            <%= t('nav.profile') %>
+          </a></li>
+      </ul>
+    </nav>
+
+    <!-- Bottom: language switcher then logout -->
+    <div class="border-t border-border-subtle p-4 flex flex-col gap-3">
+      <p class="text-text-muted text-sm">
+        <%= t('nav.language') %>
+      </p>
+
+      <form action="/language" method="POST">
+        <div class="flex bg-border-subtle items-center gap-1 p-1 w-full rounded-lg mx-auto">
+
+          <button type="submit" name="lang" value="en" aria-current="<%= lang === 'en' ? 'true' : 'false' %>"
+            class="flex-1 cursor-pointer py-2 px-2 rounded-md text-sm font-semibold transition-all duration-200 <%= lang === 'en' ? 'bg-white shadow-sm text-black' : 'text-text-secondary' %>">
+            <%= t('auth.register.english') %>
+          </button>
+
+          <button type="submit" name="lang" value="ar" aria-current="<%= lang === 'ar' ? 'true' : 'false' %>"
+            class="flex-1 cursor-pointer py-2 px-2 rounded-md text-sm font-semibold transition-all duration-200 <%= lang === 'ar' ? 'bg-white shadow-sm text-black' : 'text-text-secondary' %>">
+            <%= t('auth.register.arabic') %>
+          </button>
+
+        </div>
+      </form>
+
+      <form action="/logout" method="POST">
+        <button type="submit"
+          class="w-full border border-danger/20 text-danger hover:bg-danger hover:text-white hover-effect font-semibold px-4 py-3 rounded-xl cursor-pointer">
+          <i class="fa-solid fa-arrow-right-from-bracket mr-1"></i>
+          <%= t('nav.logout') %>
+        </button>
+      </form>
+    </div>
+  </aside>
+</header>

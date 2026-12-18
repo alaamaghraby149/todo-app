@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>" dir="<%= dir %>">
+  <%- include('../includes/head', { titleKey: 'auth.newLink.title' }) %>
+
+  <body>
+    <%- include('../includes/authNavbar.ejs') %>
+
+    <div class="bg-background min-h-screen py-4 lg:py-8">
+
+      <div class="flex flex-col py-2 w-full items-center justify-center gap-5 mt-5">
+        <div
+          class="bg-danger/20 text-danger rounded-full w-12 h-12 flex items-center justify-center shrink-0 mb-4"
+        >
+          <i class="fa-regular fa-clock text-[16px]"></i>
+        </div>
+
+        <p class="font-bold text-[24px]"><%= t('auth.newLink.heading') %></p >
+
+        <p class="text-secondary text-[16px]"><%= t('auth.newLink.desc') %></p >
+
+        <div>
+          <button
+            type="submit"
+            class="w-full font-bold border cursor-pointer bg-primary hover:bg-primary-hover text-white  text-md px-8 py-3 my-2 rounded-md transition-colors duration-200"
+          >
+            <%= t('auth.newLink.submit') %>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+<%- include('../includes/end.ejs') %>
