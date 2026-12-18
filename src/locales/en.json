@@ -126,6 +126,7 @@
   "todos": {
     "new": {
       "title": "New todo",
+      "editHeading": "Edit todo",
       "titleLength": "Title must be between 3 and 300 characters",
       "heading": "Add a new todo",
       "back": "Back to tasks",
