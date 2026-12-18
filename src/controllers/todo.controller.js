@@ -22,13 +22,12 @@ const show = (req, res) => {
 const store = async (req, res, next) => {
   const { title, description, dueDate, priority, group } = req.body;
 
-  await TodoService.createTodo({
+  await TodoService.createTodo(req.user._id, {
     title,
     description,
     dueDate,
     priority,
     group,
-    author: req.user._id,
   });
 
   return res.redirect("/todos");
@@ -36,30 +35,36 @@ const store = async (req, res, next) => {
 
 // Show Edit Page Of Todo
 const edit = async (req, res) => {
-  const todoId = req.params.id;
-  const userId = req.user._id
-  const todo = await TodoService.getTodo(todoId, userId);
-  if(!todo){
-    return false
-  }
-  res.render("todos/edit", { todo, old: {
+  const todo = await TodoService.getTodo(req.params.id, req.user._id);
+
+  res.render("todos/edit", {
+    todo,
+    old: {
       ...todo.toObject(),
-      dueDate: todo.dueDate ? todo.dueDate.toISOString().split('T')[0] : ''
-    }, });
+      dueDate: todo.dueDate ? todo.dueDate.toISOString().split("T")[0] : "",
+    },
+  });
 };
 
 // Update todo
 const update = async (req, res) => {
-  const todoId = req.params.id
-  const userId = req.user._id
-  const { title, description, dueDate, priority, group} = req.body;
+  const { title, description, dueDate, priority, group } = req.body;
 
-  await TodoService.updateTodo(todoId, userId, { title, description, dueDate, priority, group })
+  await TodoService.updateTodo(req.params.id, req.user._id, {
+    title,
+    description,
+    dueDate,
+    priority,
+    group,
+  });
   return res.redirect("/todos");
 };
 
 // Delete Todo
-const destroy = (req, res) => {};
+const destroy = async (req, res) => {
+  await TodoService.deleteTodo(req.params.id, req.user._id);
+  res.redirect("todos");
+};
 
 module.exports = {
   index,
