@@ -1,0 +1,31 @@
+<details class="group relative" data-dropdown>
+  <summary
+    class="flex cursor-pointer list-none select-none items-center gap-2 rounded-full p-1 pe-2 transition-colors duration-200 hover:bg-surface-muted [&::-webkit-details-marker]:hidden"
+    aria-label="<%= currentUser.name %>">
+    <%- include('avatar', { user: currentUser, size: 'h-9 w-9' }) %>
+    <i class="fa-solid fa-chevron-down text-[10px] text-icon-muted transition-transform duration-200 group-open:rotate-180"></i>
+  </summary>
+
+  <div
+    class="absolute end-0 top-full z-50 mt-2 w-64 overflow-hidden rounded-xl border border-border bg-surface shadow-lg">
+    <a href="/profile"
+      class="flex items-center gap-3 border-b border-border px-4 py-4 transition-colors duration-200 hover:bg-surface-muted">
+      <%- include('avatar', { user: currentUser, size: 'h-11 w-11' }) %>
+      <div class="flex min-w-0 flex-col">
+        <p class="truncate font-semibold text-text"><%= currentUser.name %></p>
+        <p class="truncate text-[13px] text-text-secondary"><%= currentUser.email %></p>
+      </div>
+    </a>
+
+    <form action="/logout" method="POST" class="p-2">
+      <button type="submit"
+        class="group/logout flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-text-secondary transition-colors duration-200 hover:bg-danger-soft hover:text-danger">
+        <span
+          class="flex h-9 w-9 items-center justify-center rounded-full bg-danger-soft text-danger transition-colors duration-200 group-hover/logout:bg-surface">
+          <i class="fa-solid fa-arrow-right-from-bracket text-[14px] rtl:rotate-180"></i>
+        </span>
+        <span class="text-[15px] font-medium"><%= t('nav.logout') %></span>
+      </button>
+    </form>
+  </div>
+</details>
