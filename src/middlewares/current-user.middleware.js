@@ -7,7 +7,7 @@ const loadCurrentUser = async (req, res, next) => {
   const { userId } = req.session;
   if (!userId) return next();
 
-  const user = await User.findById(userId).select('name email').lean();
+  const user = await User.findById(userId).select('name email');
   if (!user) {
     delete req.session.userId;
     return next();
