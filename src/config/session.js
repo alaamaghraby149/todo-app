@@ -1,5 +1,6 @@
-const session = require('express-session')
-const { MongoStore } = require('connect-mongo');
+const mongoose = require("mongoose");
+const session = require("express-session");
+const { MongoStore } = require("connect-mongo");
 
 module.exports = session({
   secret: process.env.SESSION_SECRET,
@@ -8,10 +9,10 @@ module.exports = session({
   cookie: {
     maxAge: 1000 * 60 * 60 * 48,
     httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
   },
   store: MongoStore.create({
-    mongoUrl: process.env.DB_URI
+    clientPromise: mongoose.connection.asPromise().then((connection) => connection.getClient()),
   }),
-})
+});

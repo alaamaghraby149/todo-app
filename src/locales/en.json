@@ -60,7 +60,8 @@
       "passwordShort": "Password must be at least 8 characters",
       "confirmRequired": "Please confirm your password",
       "passwordMismatch": "Passwords do not match",
-      "invalidCredentials": "Invalid email or password"
+      "invalidCredentials": "Invalid email or password",
+      "loginRequired": "Please log in first"
     },
     "forgotPassword": {
       "title": "change password",
@@ -91,13 +92,6 @@
       "submit": "Request a new link"
     }
   },
-  "404": {
-    "title": "Not found",
-    "heading": "404",
-    "subtitle": "Page not found",
-    "desc": "Wrong link, or the task is not yours",
-    "submit": "Back to tasks"
-  },
   "nav": {
     "tasks": "Todos",
     "groups": "Groups",
@@ -111,5 +105,16 @@
     "arabic": "العربية",
     "username": "{name}",
     "email": "{email}"
+  },
+  "errors": {
+    "title": "Error",
+    "badRequest": "Invalid data",
+    "unauthorized": "Please log in first",
+    "forbidden": "You are not allowed to do this",
+    "notFound": "Page not found",
+    "conflict": "This value already exists",
+    "validation": "Please fix the highlighted fields",
+    "internal": "Something went wrong, please try again later",
+    "backHome": "Back to home"
   }
 }

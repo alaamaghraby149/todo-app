@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>" dir="<%= dir %>">
+<%- include('../includes/head', { titleKey: 'errors.title' }) %>
+
+<body>
+  <% if (currentUser) { %>
+    <%- include('../includes/header') %>
+  <% } else { %>
+    <%- include('../includes/authNavbar') %>
+  <% } %>
+
+  <div class="bg-background min-h-screen py-4 lg:py-8">
+    <div class="flex flex-col py-2 w-full items-center justify-center gap-4 mt-5 text-center">
+      <p class="font-extrabold text-7xl lg:text-8xl text-primary leading-none">
+        <%= statusCode %>
+      </p>
+
+      <p class="font-bold text-2xl lg:text-3xl text-text">
+        <%= message %>
+      </p>
+
+      <a href="/"
+        class="bg-primary text-white hover:bg-primary-hover font-semibold text-base px-8 py-3 my-2 rounded-md transition-colors duration-200">
+        <%= t('errors.backHome') %>
+      </a>
+    </div>
+  </div>
+
+<%- include('../includes/end') %>
