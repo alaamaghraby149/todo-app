@@ -36,4 +36,12 @@
   .hover-effect {
     @apply transition-all duration-300 ease-in-out;
   }
+
+  .dropdown {
+  @apply opacity-0 invisible scale-95 pointer-events-none origin-top-right;
+}
+
+.dropdown.open {
+  @apply opacity-100 visible scale-100 pointer-events-auto;
+}
 }
