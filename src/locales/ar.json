@@ -157,6 +157,10 @@
     },
     "success": {
       "created": "تمت إضافة المهمة بنجاح"
+    },
+    "todo": {
+      "editBtn": "تعديل",
+      "deleteBtn": "حذف"
     }
   },
   "errors": {

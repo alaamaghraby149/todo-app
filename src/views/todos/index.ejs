@@ -28,6 +28,10 @@
   <% todos.forEach(todo => { %>
     <%- include('../partials/ui/todo-card.ejs', {todo}) %>
   <% }) %>
+  <%- include('../partials/ui/delete-dialog', {
+  message: t('todos.delete.message'),
+  confirmLabel: t('todos.delete.confirm')
+}) %>
 <% } else { %>
   <%- include('../partials/ui/empty-state.ejs', { 
     icon: 'fa-regular fa-calendar-check', 
@@ -44,10 +48,7 @@
   }) %>
 <% } %>
 
-<%- include('../partials/ui/delete-dialog', {
-  message: t('todos.delete.message'),
-  confirmLabel: t('todos.delete.confirm')
-}) %>
+
 <script src="/js/delete-dialog.js"></script>
 
 <%- include('../partials/layout/end.ejs')%>

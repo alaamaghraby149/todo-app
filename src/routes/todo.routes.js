@@ -16,7 +16,7 @@ router.route("/create").get(todoController.create);
 router
   .route("/:id")
   .get(todoController.show)
-  .put(todoController.update)
+  .put(postTodoData, todoController.update)
   .delete(todoController.destroy);
 
 router.route("/:id/edit").get(todoController.edit);
