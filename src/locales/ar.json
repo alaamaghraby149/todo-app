@@ -160,7 +160,10 @@
     },
     "todo": {
       "editBtn": "تعديل",
-      "deleteBtn": "حذف"
+      "deleteBtn": "حذف",
+      "markDone": "تحديد كمكتل",
+      "created": "تم انشاؤها",
+      "updatedAt": "تم تحديثها"
     }
   },
   "errors": {

@@ -161,7 +161,10 @@
     },
     "todo": {
       "editBtn": "Edit",
-      "deleteBtn": "Delete"
+      "deleteBtn": "Delete",
+      "markDone": "Mark as done",
+      "created": "Created",
+      "updatedAt": "Last updated"
     }
   },
   "errors": {

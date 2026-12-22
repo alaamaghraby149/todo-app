@@ -7,7 +7,7 @@
     @apply text-[13px] font-medium tracking-[0.02em];
   }
 
-  .form-field input, select, textarea {
+  .form-field input, select, textarea, input {
     @apply w-full bg-white border rounded-[5px] px-3 py-3 text-sm
       placeholder:text-gray-400 placeholder:text-xs
       focus:outline-none focus:border-primary/35 focus:shadow-sm
@@ -18,4 +18,33 @@
   accent-color: #2557D6; 
   @apply w-3.5 h-3.5 lg:h-4.5 lg:w-4.5 cursor-pointer
 }
+  progress {
+  /* Reset default browser styling */
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  
+  /* Track dimensions & shape */
+  /* width: 100%; */
+  height: 8px;
+  border-radius: 999px;
+  background-color: #e5e7eb;
+  overflow: hidden; /* Clips the fill bar to the rounded corners */
+}
+
+/* Chrome, Safari, Edge track */
+progress::-webkit-progress-bar {
+  @apply bg-background
+}
+
+/* Chrome, Safari, Edge fill */
+progress::-webkit-progress-value {
+  @apply bg-primary
+}
+
+/* Firefox fill */
+progress::-moz-progress-bar {
+  @apply bg-primary rounded-lg
+}
+
 }

@@ -1,6 +1,6 @@
 const express = require("express");
 const requireAuth = require("../middlewares/require-auth.middleware");
-const { postTodoData } = require("../utils/validators/todoValidator");
+const { postTodoData, postSubtasksData } = require("../utils/validators/todoValidator");
 const todoController = require("../controllers/todo.controller");
 const router = express.Router();
 
@@ -18,6 +18,14 @@ router
   .get(todoController.show)
   .put(postTodoData, todoController.update)
   .delete(todoController.destroy);
+
+router
+  .route("/:id/subtasks")
+  .post(postSubtasksData,todoController.addSubtask)
+
+router
+  .route("/:id/subtasks/:subtaskId/finished")
+  .put(todoController.toggleCheckbox)
 
 router.route("/:id/edit").get(todoController.edit);
 

@@ -1,3 +1,4 @@
+const todoService = require("../services/todo.service");
 const TodoService = require("../services/todo.service");
 
 // List Of Todos
@@ -14,8 +15,9 @@ const create = (req, res) => {
 };
 
 // Show Specific Todo
-const show = (req, res) => {
-  res.render("todos/show");
+const show = async(req, res) => {
+  const todo = await TodoService.getTodo(req.params.id, req.user._id);
+  res.render("todos/show", { todo });
 };
 
 // Create todo
@@ -66,6 +68,24 @@ const destroy = async (req, res) => {
   res.redirect("/todos");
 };
 
+const addSubtask = async (req, res) => {
+  const { title } = req.body;
+  const todoId = req.params.id;
+
+  await TodoService.createSubtask(req.user._id, todoId, title);
+
+  return res.redirect(`/todos/${todoId}`);
+};
+
+const toggleCheckbox = async(req, res) => {
+  const todoId = req.params.id
+  const subTaskId = req.params.subtaskId
+  const userId = req.user._id
+
+  await TodoService.toggleCheckbox(todoId, userId, subTaskId)
+  return res.redirect(`/todos/${todoId}`);
+}
+
 module.exports = {
   index,
   create,
@@ -74,4 +94,6 @@ module.exports = {
   edit,
   update,
   destroy,
+  addSubtask,
+  toggleCheckbox
 };

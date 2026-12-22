@@ -43,3 +43,17 @@ exports.postTodoData = [
 
   validateRequest,
 ];
+
+exports.postSubtasksData= [
+  body("title")
+    .trim()
+    .notEmpty()
+    .withMessage("todos.errors.titleRequired")
+    .isLength({ min: 3 })
+    .withMessage("todos.errors.titleShort")
+    .isLength({ max: 300 })
+    .withMessage("todos.errors.titleLong"),
+
+  validateRequest,
+];
+

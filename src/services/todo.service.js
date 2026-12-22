@@ -10,6 +10,12 @@ class TodoService {
     return Todo.create({ ...data, author: userId });
   }
 
+  async createSubtask(userId, todoId, title) {
+    const todo = await Todo.updateOne({author: userId, _id: todoId }, { $push: { subtasks: { title } } });
+    if (!todo.matchedCount) throw AppError.notFound();
+    return todo;
+  }
+
   async getTodo(todoId, userId) {
     const todo = await Todo.findOne({ _id: todoId, author: userId });
     if (!todo) throw AppError.notFound();
@@ -34,6 +40,15 @@ class TodoService {
       author: userId,
     });
     if (deletedCount === 0) throw AppError.notFound();
+  }
+
+  async toggleCheckbox(todoId, userId, subtaskId) {
+    const todo = await Todo.findOne({ _id: todoId, author: userId, 'subtasks._id' : subtaskId  })
+    if (!todo) throw AppError.notFound();
+    const subtask = todo.subtasks.id(subtaskId)
+    subtask.finished = !subtask.finished; 
+    await todo.save();
+    return todo;
   }
 }
 
