@@ -22,10 +22,12 @@ router
 router
   .route("/:id/subtasks")
   .post(postSubtasksData,todoController.addSubtask)
+  
 
 router
-  .route("/:id/subtasks/:subtaskId/finished")
+  .route("/:id/subtasks/:subtaskId/")
   .put(todoController.toggleCheckbox)
+  .delete(todoController.deleteSubtask)
 
 router.route("/:id/edit").get(todoController.edit);
 

@@ -77,6 +77,11 @@ const addSubtask = async (req, res) => {
   return res.redirect(`/todos/${todoId}`);
 };
 
+const deleteSubtask = async (req, res) => {
+  await TodoService.deleteSubtask(req.params.id, req.user._id, req.params.subtaskId)
+  return res.redirect(`/todos/${req.params.id}`)
+}
+
 const toggleCheckbox = async(req, res) => {
   const todoId = req.params.id
   const subTaskId = req.params.subtaskId
@@ -95,5 +100,6 @@ module.exports = {
   update,
   destroy,
   addSubtask,
-  toggleCheckbox
+  toggleCheckbox,
+  deleteSubtask
 };

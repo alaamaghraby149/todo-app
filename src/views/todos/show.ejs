@@ -67,11 +67,10 @@
                                 </a>
 
                                 <button type="button" data-delete-url="/todos/<%= todo._id %>?_method=DELETE"
-                                    data-delete-title="<%- t('todos.delete.title', { name: '\u2068' + todo.title + '\u2069' }) %>"
-                                    class="text-sm cursor-pointer font-semibold px-3 py-2 rounded-md text-danger border border-danger/30">
-                                    <%= t('todos.todo.deleteBtn') %>
-                                </button>
-
+                                data-delete-title="<%- t('todos.delete.title', { name: '\u2068' + todo.title + '\u2069' }) %>"
+                                class="text-sm cursor-pointer font-semibold px-4 py-1 rounded-md text-danger border border-danger">
+                                <%= t('todos.todo.deleteBtn') %>
+                            </button>
                             </div>
 
                             <!-- Description -->
@@ -139,14 +138,18 @@
                             <% todo.subtasks.forEach((subtask) => { %>
                             <div class="border-border-subtle flex items-center justify-between py-3">
                                 <div class="flex items-center gap-5 my-2">
-                                    <form method="POST" action="/todos/<%= todo._id %>/subtasks/<%= subtask._id %>/finished?_method=PUT">
+                                    <form method="POST" action="/todos/<%= todo._id %>/subtasks/<%= subtask._id %>?_method=PUT">
                                         <input type="checkbox" data-checkbox  name="check" id="<%= subtask._id %>" <%= subtask.finished? 'checked' : '' %> >
                                     </form>
                                     <p class="<%= subtask.finished ? 'line-through text-text-muted': '' %>">
                                         <%= subtask.title %>
                                     </p>
                                 </div>
-                                <i class="fa-regular fa-trash-can cursor-pointer text-[18px] text-text-muted"></i>
+                                <form method="POST" action="/todos/<%= todo._id %>/subtasks/<%= subtask._id %>?_method=DELETE">
+                                    <button type="submit" >
+                                        <i class="fa-regular fa-trash-can cursor-pointer text-[18px] text-text-muted"></i>
+                                    </button>
+                                </form>
                             </div>
                              <% }) %>
                         </div>
@@ -159,4 +162,9 @@
                 </div>
             </section>
 
+<%- include('../partials/ui/delete-dialog', {
+  message: t('todos.delete.message'),
+  confirmLabel: t('todos.delete.confirm')
+}) %>
+<script src="/js/delete-dialog.js"></script>
 <%- include('../partials/layout/end.ejs') %>
