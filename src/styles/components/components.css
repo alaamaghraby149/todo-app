@@ -44,4 +44,12 @@
 .dropdown.open {
   @apply opacity-100 visible scale-100 pointer-events-auto;
 }
+
+.pending{
+  @apply text-[#834F0D] bg-[#FDF2D7] capitalize px-2 py-1.5 rounded-2xl text-xs font-bold
+}
+
+.finished{
+  @apply text-green-600 bg-green-500/20 capitalize px-2 py-1.5 rounded-2xl text-xs font-bold
+}
 }

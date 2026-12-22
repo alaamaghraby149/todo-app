@@ -148,6 +148,17 @@
       "save": "Save todo",
       "cancel": "Cancel"
     },
+    "subtasks": {
+      "title": "Subtasks",
+      "of": "of",
+      "placeholder": "New subtask...",
+      "add": "Add",
+      "delete": "Delete subtask"
+    },
+    "status": {
+      "pending": "Pending",
+      "finished": "Finished"
+    },
     "errors": {
       "titleRequired": "Title is required",
       "dueDateRequired": "Due date is required",

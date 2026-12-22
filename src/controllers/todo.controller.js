@@ -15,7 +15,7 @@ const create = (req, res) => {
 };
 
 // Show Specific Todo
-const show = async(req, res) => {
+const show = async (req, res) => {
   const todo = await TodoService.getTodo(req.params.id, req.user._id);
   res.render("todos/show", { todo });
 };
@@ -68,6 +68,11 @@ const destroy = async (req, res) => {
   res.redirect("/todos");
 };
 
+const updateState = async (req, res) => {
+  await TodoService.updateState(req.params.id, req.user._id);
+  return res.redirect(`/todos/${req.params.id}`);
+};
+
 const addSubtask = async (req, res) => {
   const { title } = req.body;
   const todoId = req.params.id;
@@ -78,18 +83,22 @@ const addSubtask = async (req, res) => {
 };
 
 const deleteSubtask = async (req, res) => {
-  await TodoService.deleteSubtask(req.params.id, req.user._id, req.params.subtaskId)
-  return res.redirect(`/todos/${req.params.id}`)
-}
+  await TodoService.deleteSubtask(
+    req.params.id,
+    req.user._id,
+    req.params.subtaskId,
+  );
+  return res.redirect(`/todos/${req.params.id}`);
+};
 
-const toggleCheckbox = async(req, res) => {
-  const todoId = req.params.id
-  const subTaskId = req.params.subtaskId
-  const userId = req.user._id
+const toggleCheckbox = async (req, res) => {
+  const todoId = req.params.id;
+  const subTaskId = req.params.subtaskId;
+  const userId = req.user._id;
 
-  await TodoService.toggleCheckbox(todoId, userId, subTaskId)
+  await TodoService.toggleCheckbox(todoId, userId, subTaskId);
   return res.redirect(`/todos/${todoId}`);
-}
+};
 
 module.exports = {
   index,
@@ -101,5 +110,6 @@ module.exports = {
   destroy,
   addSubtask,
   toggleCheckbox,
-  deleteSubtask
+  deleteSubtask,
+  updateState,
 };

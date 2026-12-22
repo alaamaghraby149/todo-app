@@ -16,7 +16,7 @@
 
                     <div class="mt-5 bg-white rounded-lg border border-border-subtle p-4 md:p-6 lg:p-9">
 
-                        <div class="flex flex-col gap-7">
+                        <div class="flex flex-col gap-5">
 
                             <!-- Todo title -->
                             <p class="text-2xl font-bold wrap-break-word">
@@ -25,6 +25,18 @@
 
                             <!-- Priority and group -->
                             <div class="flex items-center gap-3 flex-wrap">
+
+                                <div class="rounded-2xl flex items-center px-2 py-1.5 gap-2">
+                                    <% if (todo.status==='Pending' ) { %>
+                                        <p class="pending">
+                                            <%= t('todos.status.pending') %>
+                                        </p>
+                                        <% } else if (todo.status==='Finished' ) { %>
+                                            <p class="finished">
+                                                <%= t('todos.status.finished') %>
+                                            </p>
+                                            <% } %>
+                                </div>
 
                                 <% if (todo.priority==='high' ) { %>
                                     <p
@@ -47,30 +59,29 @@
                                                     class="border border-border rounded-2xl flex items-center px-2 py-1.5 gap-2">
                                                     <div class="w-3 h-3 rounded-full bg-primary"></div>
                                                     <p class="text-xs font-bold text-text-secondary">
-                                                        <%= todo.group %>
+                                                        <%= t('todos.form.group.' + todo.group) %>
                                                     </p>
                                                 </div>
-
                             </div>
 
                             <!-- Actions -->
                             <div class="flex items-center gap-2 flex-wrap">
-
-                                <a href="/todos"
-                                    class="bg-black text-sm font-semibold px-3 py-2 rounded-md text-white border">
-                                    <%= t('todos.todo.markDone') %>
-                                </a>
+                                <form method="POST" action="/todos/<%= todo._id %>/subtasks?_method=PUT">
+                                    <button type="submit" class="bg-black text-sm font-semibold px-4 py-1 cursor-pointer rounded-md text-white border">
+                                        <%= t('todos.todo.markDone') %>
+                                    </button>
+                                </form>
 
                                 <a href="/todos/<%= todo._id %>/edit"
-                                    class="text-sm font-semibold px-3 py-2 rounded-md text-text-secondary border border-border">
+                                    class="text-sm font-semibold px-4 py-1 rounded-md text-text-secondary border border-border">
                                     <%= t('todos.todo.editBtn') %>
                                 </a>
 
                                 <button type="button" data-delete-url="/todos/<%= todo._id %>?_method=DELETE"
-                                data-delete-title="<%- t('todos.delete.title', { name: '\u2068' + todo.title + '\u2069' }) %>"
-                                class="text-sm cursor-pointer font-semibold px-4 py-1 rounded-md text-danger border border-danger">
-                                <%= t('todos.todo.deleteBtn') %>
-                            </button>
+                                    data-delete-title="<%- t('todos.delete.title', { name: '\u2068' + todo.title + '\u2069' }) %>"
+                                    class="text-sm cursor-pointer font-semibold px-4 py-1 rounded-md text-danger border border-danger">
+                                    <%= t('todos.todo.deleteBtn') %>
+                                </button>
                             </div>
 
                             <!-- Description -->
@@ -124,47 +135,53 @@
                 <div class="container mx-auto px-7 md:px-8 lg:px-45">
                     <div class="mt-5 bg-white rounded-lg border border-border-subtle p-4 md:p-6 lg:p-9">
                         <div class="mb-5 flex items-center justify-between">
-                            <p class="font-bold text-[20px]">Subtasks</p>
+                            <p class="font-bold text-[20px]"><%= t('todos.subtasks.title') %></p>
                             <div class="flex items-center gap-3">
-                                <% const finishedSubtasks = todo.subtasks.filter(subtask=>{
+                                <% const finishedSubtasks=todo.subtasks.filter(subtask=>{
                                     return subtask.finished === true
-                                }).length %>
-                                <progress class="" id="task-progress" value="<%= finishedSubtasks %>" max="<%= todo.subtasks.length %>">65%</progress>
-                                <span><%= finishedSubtasks %> of <%= todo.subtasks.length %></span>
+                                    }).length %>
+                                    <progress class="" id="task-progress" value="<%= finishedSubtasks %>"
+                                        max="<%= todo.subtasks.length %>">65%</progress>
+                                    <span>
+                                        <%= finishedSubtasks %> <%= t('todos.subtasks.of') %> <%= todo.subtasks.length %>
+                                    </span>
                             </div>
                         </div>
 
                         <div class="divide-y divide-border-subtle">
-                            <% todo.subtasks.forEach((subtask) => { %>
-                            <div class="border-border-subtle flex items-center justify-between py-3">
-                                <div class="flex items-center gap-5 my-2">
-                                    <form method="POST" action="/todos/<%= todo._id %>/subtasks/<%= subtask._id %>?_method=PUT">
-                                        <input type="checkbox" data-checkbox  name="check" id="<%= subtask._id %>" <%= subtask.finished? 'checked' : '' %> >
+                            <% todo.subtasks.forEach((subtask)=> { %>
+                                <div class="border-border-subtle flex items-center justify-between py-3">
+                                    <div class="flex items-center gap-5 my-2">
+                                        <form method="POST"
+                                            action="/todos/<%= todo._id %>/subtasks/<%= subtask._id %>?_method=PUT">
+                                            <input type="checkbox" data-checkbox name="check" id="<%= subtask._id %>"
+                                                <%=subtask.finished? 'checked' : '' %> >
+                                        </form>
+                                        <p class="<%= subtask.finished ? 'line-through text-text-muted': '' %>">
+                                            <%= subtask.title %>
+                                        </p>
+                                    </div>
+                                    <form method="POST"
+                                        action="/todos/<%= todo._id %>/subtasks/<%= subtask._id %>?_method=DELETE">
+                                        <button type="submit" aria-label="<%= t('todos.subtasks.delete') %>">
+                                            <i
+                                                class="fa-regular fa-trash-can cursor-pointer text-[18px] text-text-muted"></i>
+                                        </button>
                                     </form>
-                                    <p class="<%= subtask.finished ? 'line-through text-text-muted': '' %>">
-                                        <%= subtask.title %>
-                                    </p>
                                 </div>
-                                <form method="POST" action="/todos/<%= todo._id %>/subtasks/<%= subtask._id %>?_method=DELETE">
-                                    <button type="submit" >
-                                        <i class="fa-regular fa-trash-can cursor-pointer text-[18px] text-text-muted"></i>
-                                    </button>
-                                </form>
-                            </div>
-                             <% }) %>
+                                <% }) %>
                         </div>
 
                         <form class="flex items-center gap-3 mt-5" method="POST" action="/todos/<%=todo._id%>/subtasks">
-                            <input class="flex-1 border-border" name="title" type="text" placeholder="New subtask...">
-                            <button class="main-btn px-3 py-3" type="submit">Add</button>
+                            <input class="flex-1 border-border" name="title" type="text"
+                                placeholder="<%= t('todos.subtasks.placeholder') %>">
+                            <button class="main-btn px-3 py-3" type="submit"><%= t('todos.subtasks.add') %></button>
                         </form>
                     </div>
                 </div>
             </section>
 
-<%- include('../partials/ui/delete-dialog', {
-  message: t('todos.delete.message'),
-  confirmLabel: t('todos.delete.confirm')
-}) %>
-<script src="/js/delete-dialog.js"></script>
-<%- include('../partials/layout/end.ejs') %>
+            <%- include('../partials/ui/delete-dialog', { message: t('todos.delete.message'), confirmLabel:
+                t('todos.delete.confirm') }) %>
+                <script src="/js/delete-dialog.js"></script>
+                <%- include('../partials/layout/end.ejs') %>

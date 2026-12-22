@@ -158,14 +158,26 @@
     "success": {
       "created": "تمت إضافة المهمة بنجاح"
     },
+    "subtasks": {
+      "title": "المهام الفرعية",
+      "of": "من",
+      "placeholder": "مهمة فرعية جديدة...",
+      "add": "إضافة",
+      "delete": "حذف المهمة الفرعية"
+    },
     "todo": {
       "editBtn": "تعديل",
       "deleteBtn": "حذف",
       "markDone": "تحديد كمكتل",
       "created": "تم انشاؤها",
       "updatedAt": "تم تحديثها"
+    },
+    "status": {
+      "pending": "قيد الانتظار",
+      "finished": "مكتملة"
     }
   },
+
   "errors": {
     "title": "خطأ",
     "badRequest": "البيانات غير صحيحة",

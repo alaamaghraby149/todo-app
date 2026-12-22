@@ -37,6 +37,18 @@ class TodoService {
     return updatedTodo;
   }
 
+  async updateState(todoId, userId) {
+    const updatedTodo = await Todo.findOneAndUpdate(
+      { _id: todoId, author: userId },
+      {
+        $set: { status: "Finished" },
+      },
+      { returnDocument: true, runValidators: true },
+    );
+    if (!updatedTodo) throw AppError.notFound();
+    return updatedTodo;
+  }
+
   async deleteTodo(todoId, userId) {
     const { deletedCount } = await Todo.deleteOne({
       _id: todoId,
